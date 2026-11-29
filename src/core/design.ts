@@ -76,13 +76,11 @@ export const fuseProgress = {
  sizzleLength: 4.5,
 } as const;
 /** The triangle fuse as a CSS `url()`: a dash travelling along the route. Used as a
- * mask, so the loader takes the colour of whatever it replaces. `animated: false` keeps the
- * whole route lit, for reduced motion. */
-export function loaderMask({animated}: {animated: boolean}) {
+ * mask, so the loader takes the colour of whatever it replaces. It keeps moving under reduced
+ * motion, because the trace is the only sign that something is loading. */
+export function loaderMask() {
  const dash = loader.fuseDash;
- const fuse = animated
-  ? `<path d='${loader.route}' pathLength='100' stroke-width='${loader.strokeWidth}' stroke-dasharray='${dash} ${100 - dash}' stroke-dashoffset='100'><animate attributeName='stroke-dashoffset' from='100' to='0' dur='${loader.durationSeconds}s' repeatCount='indefinite'/></path>`
-  : `<path d='${loader.route}' stroke-width='${loader.strokeWidth}'/>`;
+ const fuse = `<path d='${loader.route}' pathLength='100' stroke-width='${loader.strokeWidth}' stroke-dasharray='${dash} ${100 - dash}' stroke-dashoffset='100'><animate attributeName='stroke-dashoffset' from='100' to='0' dur='${loader.durationSeconds}s' repeatCount='indefinite'/></path>`;
  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${loader.viewBox}' fill='none' stroke='#000' stroke-linecap='round' stroke-linejoin='round'>${fuse}</svg>`;
  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }

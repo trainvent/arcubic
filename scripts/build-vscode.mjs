@@ -583,11 +583,10 @@ ${any('.monaco-tl-indent>.indent-guide')}{opacity:1!important;border-left-color:
 ${any(':is(.codicon-modifier-spin,.codicon-loading,.codicon-tree-item-loading)')}{animation:none!important}
 ${any(':is(.codicon-modifier-spin,.codicon-loading,.codicon-tree-item-loading)::before')}{
 content:''!important;display:inline-block;width:1em;height:1em;vertical-align:-.125em;animation:none!important;
-background:currentColor;-webkit-mask:${loaderMask({animated: true})} center/contain no-repeat}
+background:currentColor;-webkit-mask:${loaderMask()} center/contain no-repeat}
 /* The thin progress bar under view titles keeps its place; its moving part becomes a square-ended fuse. */
 ${any('.monaco-progress-container.infinite .progress-bit')}{width:6%;height:2px}
 @media (prefers-reduced-motion:reduce){
-${any(':is(.codicon-modifier-spin,.codicon-loading,.codicon-tree-item-loading)::before')}{-webkit-mask-image:${loaderMask({animated: false})}}
 ${any('.monaco-progress-container.infinite .progress-bit')}{animation:none!important;width:100%;opacity:.5}
 }
 `;

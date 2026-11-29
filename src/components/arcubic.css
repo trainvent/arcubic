@@ -52,7 +52,6 @@
 @media(min-width:1024px){.arc-spinner-md-1{--spinner-size:16px}.arc-spinner-md-2{--spinner-size:20px}.arc-spinner-md-3{--spinner-size:28px}}
 @media(min-width:1280px){.arc-spinner-lg-1{--spinner-size:16px}.arc-spinner-lg-2{--spinner-size:20px}.arc-spinner-lg-3{--spinner-size:28px}}
 @media(min-width:1640px){.arc-spinner-xl-1{--spinner-size:16px}.arc-spinner-xl-2{--spinner-size:20px}.arc-spinner-xl-3{--spinner-size:28px}}
-@media(prefers-reduced-motion:reduce){.arc-spinner-fuse{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
 .arc-spinner-fuse{stroke-width:60}
 .arcubic-ui .rt-Button[aria-busy=true],.arcubic-ui .rt-IconButton[aria-busy=true]{opacity:1;cursor:progress}
 
