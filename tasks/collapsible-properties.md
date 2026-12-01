@@ -4,20 +4,20 @@ Status: planned. User requested moving this feature out of Sports and into Arcub
 
 ## Goal
 
-Collapse note properties by default across Obsidian notes. Keep a compact Properties disclosure that uses the theme's primary teal treatment while open and a quiet treatment while closed. Offer a theme setting to disable this behavior for people using Obsidian's normal display or another solution.
+If feasible within an Obsidian theme, start the native Properties section collapsed across notes. Keep its existing heading and arrow available so users can expand, view and edit properties normally. Do not add a custom button or teal active treatment. Retain a theme opt-out for people using another solution.
 
 ## Implementation
 
-- Inspect Obsidian's native properties header, collapse state and accessibility first. An Obsidian theme ships CSS: use supported native disclosure behavior rather than assuming CSS can inject a working button or persist application state. If native behavior cannot support the requested default, document the limitation and present a feasible alternative before implementation.
-- Reuse Arcubic's Toggle button visual roles for the open/closed state. Preserve native keyboard operation, focus and disclosure semantics; state must be conveyed beyond colour.
+- Inspect Obsidian's native properties header and collapse state first. Establish whether the theme can reliably set an initially collapsed state while preserving native expansion. An Obsidian theme ships CSS; do not assume it can set application state. If the requested default is not feasible, record the limitation rather than replacing it with hidden properties, a custom control or a Sports implementation.
+- Preserve the native disclosure, keyboard operation and focus. Apply only the initial default; do not force the section closed again after the user expands it. Keep Obsidian's Properties in document set to Visible: Hidden removes access to the section and does not satisfy this task.
 - Add the opt-out through the theme's existing settings mechanism. Disabling restores ordinary Properties behavior without leftover hiding rules. Do not add a Sports-specific setting or require Sports markup, IDs or JavaScript.
 - Keep Reading View and Live Preview consistent. Leave raw Source YAML editable, metadata errors visible and the separate Properties sidebar unaffected. Check embedded notes deliberately.
 - Keep user notes, frontmatter and Obsidian's global preferences unchanged. Document the option in the theme guide; keep explanatory text out of note views.
 
 ## Verification
 
-Check collapsed/open states, teal active styling, keyboard access, note navigation, view changes and late rendering. Check light/dark themes, colour overrides, opt-out, other Properties customizations, raw Source and malformed metadata. Verify ordinary notes and Sports notes alike, including operation with Sports disabled. Run the existing Obsidian theme build, lint and relevant regression checks. Commit the completed implementation and archive this task; publishing is separate.
+Check initial collapse, native expansion and editing, keyboard access, note navigation, view changes and late rendering. Ensure an expanded section stays usable. Check light/dark themes, opt-out, other Properties customizations, raw Source and malformed metadata. Verify ordinary notes and Sports notes alike, including operation with Sports disabled. Run the existing Obsidian theme build, lint and relevant regression checks. Commit the completed implementation and archive this task; publishing is separate.
 
 ## Handoff
 
-Sports no longer provides Properties controls or hiding styles. Its former Analytics-only and plugin-wide implementations have both been removed, including their setting. The existing generic Arcubic Toggle button remains reusable. Historical Sports-adoption evidence in `tasks/archive/toggle-button.md` describes an earlier integration, not the current implementation.
+Sports no longer provides Properties controls or hiding styles. Its former Analytics-only and plugin-wide implementations have both been removed, including their setting. Historical Sports-adoption evidence in `tasks/archive/toggle-button.md` describes an earlier integration, not the current implementation.
