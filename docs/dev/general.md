@@ -102,6 +102,29 @@ See [hue curves](../hue-curves.md) for how the profiles and curve samples relate
 
 Chakra Petch, Lora and Geist Mono are installed through Fontsource and included under their OFL licenses. The Obsidian theme embeds Chakra Petch and Geist Mono; no separate font download is needed.
 
+## Dropdowns
+
+Select fields use a recessed neutral surface. The popup has square edges, spaced
+rows and a quiet selected surface with an accent checkmark; hover and keyboard
+focus add a separate accent edge. Native selects retain their native value,
+change events, keyboard handling and form behaviour.
+
+The native picker is enhanced with guarded `appearance: base-select` and
+`::picker(select)` rules. Unsupported browsers retain the styled field and their
+platform picker; no JavaScript replacement is installed. See the
+[customizable select reference](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select).
+`position-try-order: normal` keeps the picker below the field when it fits;
+flip fallbacks handle viewport edges. Motion is not required for feedback.
+
+The catalogue's native appearance select and header mode button share the same
+application state. Choosing System subscribes to OS appearance changes; choosing
+Light or Dark overrides it. Palette values continue to come from the selected
+seeds and resolved appearance, including themed portal content.
+
+With the preview server running, `npm run test:selects:browser -- PREVIEW_URL`
+checks both web controls, pointer and keyboard selection, appearance changes,
+Escape/focus restoration, disabled options and narrow/wide popup geometry.
+
 ## Framework-free use
 
 The npm package exports tokens separately as `@trainvent/arcubic/tokens.css`. The generated source sheet and its selectors are documented in the [shared core guide](../../packages/core/README.md).

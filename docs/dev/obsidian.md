@@ -157,6 +157,26 @@ This checks fill persistence, native mouse/Enter/Space activation, focus, depth,
 disabled states, text contrast, primary overrides and reduced motion, with plugin
 CSS before and after the theme. Browser use requires the user's explicit choice.
 
+## Native dropdowns
+
+Native single-select fields, including Sports' date range, use recessed geometry
+and an enhanced picker on runtimes that support `appearance: base-select`. Rows
+use native interface typography with a quiet selected surface, an accent checkmark
+and a separate hover/focus edge. The picker prefers below-field placement and
+flips near viewport edges. Multiple selects and listboxes retain their native
+rendering path. The guarded enhancement leaves older hosts with their platform
+picker and the themed field. No plugin API or stored range format changes.
+
+```sh
+npm run test:obsidian:selects -- --native-css /path/to/Obsidian/app.css --plugin-css /path/to/plugin/styles.css
+```
+
+This exercises real host CSS in both plugin cascade orders, light/dark modes and
+wide/narrow viewports. It checks option contrast, geometry, native selection
+and change events, disabled options and keyboard dismissal. Native sandbox tests
+suppress saves while exercising range redraws, then restore the original range
+and appearance.
+
 ## Native typography sizing
 
 Arcubic supplies font families and colors while Obsidian supplies sizes for reading,

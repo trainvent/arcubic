@@ -71,18 +71,67 @@
   background:var(--accent-3);color:var(--accent-12);border-color:var(--accent-8);border-radius:0;
   box-shadow:inset 1px 1px 0 var(--ui-low),inset -1px -1px 0 var(--ui-high);
 }
-.arcubic-ui .arc-native-select{
-  appearance:none;min-height:32px;max-width:100%;padding:5px 30px 5px 10px;
-  font:400 var(--text-ui)/var(--leading-ui) var(--font-ui);color:var(--gray-12);
-  border:1px solid;border-color:var(--ui-high) var(--ui-low) var(--ui-low) var(--ui-high);border-radius:0;
-  background-color:var(--ui-face);box-shadow:var(--ui-bevel);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23818b87' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 7px center;background-size:16px 16px;
+.arcubic-ui{
+  --arc-select-height:34px;--arc-select-padding:12px;--arc-select-row-height:34px;
+  --arc-select-picker-padding:4px;--arc-select-picker-gap:5px;
+  --arc-select-check-space:32px;--arc-select-icon-size:16px;
+  --arc-select-row-padding:6px;--arc-select-focus-width:2px;--arc-select-focus-offset:2px;
+  --arc-select-picker-height:min(20rem,60vh);
+  --arc-select-picker-shadow:0 6px 16px #00000028;
 }
-.arcubic-ui .arc-native-select:hover:not(:disabled){filter:brightness(1.06)}
-.arcubic-ui .arc-native-select:focus-visible{outline:2px solid var(--accent-8);outline-offset:3px}
-.arcubic-ui .arc-native-select:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.arcubic-ui :is(.arc-native-select,.rt-SelectTrigger){
+  appearance:none;min-height:var(--arc-select-height);max-width:100%;padding:0 var(--arc-select-check-space) 0 var(--arc-select-padding);
+  font:400 var(--text-ui)/var(--leading-ui) var(--font-ui);color:var(--gray-12);
+  border:1px solid;border-color:var(--ui-inset-high) var(--ui-inset-low) var(--ui-inset-low) var(--ui-inset-high);border-radius:0;
+  background-color:var(--gray-1);box-shadow:inset 0 1px 0 var(--gray-2);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23818b87' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right var(--arc-select-padding) center;background-size:var(--arc-select-icon-size);
+}
+.arcubic-ui :is(.arc-native-select,.rt-SelectTrigger):hover:not(:disabled){background-color:var(--gray-2)}
+.arcubic-ui :is(.arc-native-select,.rt-SelectTrigger):focus-visible{outline:var(--arc-select-focus-width) solid var(--accent-8);outline-offset:var(--arc-select-focus-offset)}
+.arcubic-ui :is(.arc-native-select,.rt-SelectTrigger):disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.arcubic-ui .rt-SelectTrigger{background-image:none;padding-inline:var(--arc-select-padding);gap:var(--arc-select-padding);filter:none}
+.arcubic-ui .rt-SelectTrigger:active:not(:disabled){transform:none;box-shadow:inset 0 1px 0 var(--gray-2)}
+.arcubic-ui .rt-SelectTrigger[data-state=open]{border-color:var(--accent-8)}
+.arcubic-ui .rt-SelectTriggerIcon{color:var(--gray-11);margin:0}
+.arcubic-ui .rt-SelectTrigger[data-state=open] .rt-SelectTriggerIcon{rotate:180deg}
+.arcubic-ui .rt-SelectContent{
+  padding:0;border:1px solid var(--gray-7);background:var(--gray-2);color:var(--gray-12);
+  box-shadow:var(--arc-select-picker-shadow);max-height:var(--arc-select-picker-height);font:400 var(--text-ui)/var(--leading-ui) var(--font-ui);
+}
+.arcubic-ui .rt-SelectViewport{padding:var(--arc-select-picker-padding)}
+.arcubic-ui .rt-SelectItem{
+  position:relative;min-height:var(--arc-select-row-height);padding:var(--arc-select-row-padding) var(--arc-select-padding) var(--arc-select-row-padding) var(--arc-select-check-space);
+  border:0;border-radius:0;color:var(--gray-12);outline:none;font:inherit;
+}
+.arcubic-ui .rt-SelectItem[data-state=checked]{background:var(--gray-4);color:var(--gray-12)}
+.arcubic-ui .rt-SelectItem[data-highlighted]:not([data-disabled]){background:var(--accent-3);color:var(--gray-12);box-shadow:inset var(--arc-select-focus-width) 0 0 var(--accent-8)}
+.arcubic-ui .rt-SelectItem[data-disabled]{color:var(--gray-10);box-shadow:none;background:transparent}
+.arcubic-ui .rt-SelectItemIndicator{inset-inline-start:var(--arc-select-padding);inset-inline-end:auto;color:var(--accent-11)}
 .arcubic-ui .arc-native-select option{background:var(--gray-2);color:var(--gray-12)}
+@supports (appearance:base-select){
+ .arcubic-ui .arc-native-select:where(:not([multiple]):not([size]),[size="1"]:not([multiple])),
+ .arcubic-ui .arc-native-select:where(:not([multiple]):not([size]),[size="1"]:not([multiple]))::picker(select){appearance:base-select}
+ .arcubic-ui .arc-native-select:where(:not([multiple]):not([size]),[size="1"]:not([multiple])){display:inline-flex;align-items:center;justify-content:space-between;background-image:none;padding-inline:var(--arc-select-padding);gap:var(--arc-select-padding)}
+ .arcubic-ui .arc-native-select::picker-icon{color:var(--gray-11)}
+ .arcubic-ui .arc-native-select:open{border-color:var(--accent-8)}
+ .arcubic-ui .arc-native-select:open::picker-icon{rotate:180deg}
+ .arcubic-ui .arc-native-select::picker(select){
+  position-area:block-end span-inline-end;position-try-order:normal;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;
+  min-inline-size:anchor-size(width);max-block-size:var(--arc-select-picker-height);overflow-y:auto;
+  margin-block-start:var(--arc-select-picker-gap);padding:var(--arc-select-picker-padding);
+  border:1px solid var(--gray-7);border-radius:0;background:var(--gray-2);color:var(--gray-12);
+  box-shadow:var(--arc-select-picker-shadow);font:inherit;
+ }
+ .arcubic-ui .arc-native-select option{
+  position:relative;min-block-size:var(--arc-select-row-height);padding:var(--arc-select-row-padding) var(--arc-select-padding) var(--arc-select-row-padding) var(--arc-select-check-space);
+  border:0;border-radius:0;outline:none;font:inherit;align-items:center;
+ }
+ .arcubic-ui .arc-native-select option:checked{background:var(--gray-4)}
+ .arcubic-ui .arc-native-select option:is(:hover,:focus-visible):not(:disabled){background:var(--accent-3);color:var(--gray-12);box-shadow:inset var(--arc-select-focus-width) 0 0 var(--accent-8)}
+ .arcubic-ui .arc-native-select option:disabled{color:var(--gray-10);cursor:not-allowed}
+ .arcubic-ui .arc-native-select option::checkmark{position:absolute;inset-inline-start:var(--arc-select-padding);color:var(--accent-11)}
+}
 .arcubic-ui mark{background:var(--amber-5);color:var(--amber-12);padding:0 .12em}
 
 /* Compact controls paint their shallow edge inside the existing hit area. */

@@ -82,3 +82,14 @@ Maintainer checks: `npm run test:react` builds the package and validates consume
 types. With the preview server running, `npm run test:react:browser` checks the
 component collection and the package fixture. Pass a different preview URL after
 `--` when the server uses another port. Browser checks require user authorization.
+
+## Dropdowns
+
+`Select` and `NativeSelect` share recessed field styling, quiet selected rows,
+accent checkmarks and distinct hover/focus feedback. `NativeSelect` remains an
+actual HTML select with its existing props and forwarded ref. Supporting browsers
+also receive a themed native popup; older browsers keep their platform popup.
+
+For an anchored themed popup, use `Select.Content position="popper" align="start"`.
+The catalogue demonstrates this configuration. Existing positioning options and
+component APIs remain available.

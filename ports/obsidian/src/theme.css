@@ -87,7 +87,45 @@ select.dropdown, select {
   background-size:18px 18px;
   padding-inline-end:28px;
 }
+body {
+  --arc-select-padding:12px; --arc-select-row-padding:6px; --arc-select-row-height:34px;
+  --arc-select-picker-padding:4px; --arc-select-picker-gap:5px; --arc-select-check-space:32px;
+  --arc-select-picker-height:min(20rem,60vh); --arc-select-focus-width:2px;
+  --arc-select-picker-shadow:0 6px 16px #00000028;
+}
+body:is(.theme-light,.theme-dark) select {
+  border-color:var(--arc-inset-high) var(--arc-inset-low) var(--arc-inset-low) var(--arc-inset-high);
+  background-color:var(--gray-1); color:var(--text-normal); box-shadow:inset 0 1px 0 var(--gray-2);
+}
+body:is(.theme-light,.theme-dark) select:hover:not(:disabled) { background-color:var(--gray-2); }
 select option { background:var(--gray-2); color:var(--text-normal); }
+@supports (appearance:base-select) {
+  body:is(.theme-light,.theme-dark) select:where(:not([multiple]):not([size]),[size="1"]:not([multiple])),
+  body:is(.theme-light,.theme-dark) select:where(:not([multiple]):not([size]),[size="1"]:not([multiple]))::picker(select) { appearance:base-select; }
+  body:is(.theme-light,.theme-dark) select:where(:not([multiple]):not([size]),[size="1"]:not([multiple])) {
+    display:inline-flex; align-items:center; justify-content:space-between;
+    background-image:none; padding-inline:var(--arc-select-padding); gap:var(--arc-select-padding);
+  }
+  select::picker-icon { color:var(--text-muted); }
+  body:is(.theme-light,.theme-dark) select:open { border-color:var(--arc-obs-primary-8); }
+  select:open::picker-icon { rotate:180deg; }
+  select::picker(select) {
+    position-area:block-end span-inline-end; position-try-order:normal; position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;
+    min-inline-size:anchor-size(width); max-block-size:var(--arc-select-picker-height); overflow-y:auto;
+    margin-block-start:var(--arc-select-picker-gap); padding:var(--arc-select-picker-padding);
+    border:1px solid var(--gray-7); border-radius:0; background:var(--gray-2); color:var(--text-normal);
+    box-shadow:var(--arc-select-picker-shadow); font:inherit;
+  }
+  select option {
+    position:relative; min-block-size:var(--arc-select-row-height);
+    padding:var(--arc-select-row-padding) var(--arc-select-padding) var(--arc-select-row-padding) var(--arc-select-check-space);
+    border:0; border-radius:0; outline:none; font:inherit; align-items:center;
+  }
+  select option:checked { background:var(--gray-4); }
+  select option:is(:hover,:focus-visible):not(:disabled) { background:var(--arc-obs-primary-3); color:var(--text-normal); box-shadow:inset var(--arc-select-focus-width) 0 0 var(--arc-obs-primary-8); }
+  select option:disabled { color:var(--text-faint); cursor:not-allowed; }
+  select option::checkmark { position:absolute; inset-inline-start:var(--arc-select-padding); color:var(--arc-obs-primary); }
+}
 /* Persistent selection is a state, independent of hover or keyboard focus. */
 body:is(.theme-light,.theme-dark) :is(button[aria-pressed="true"],button.is-active,button.is-selected,button.mod-active) {
   border-radius:0;

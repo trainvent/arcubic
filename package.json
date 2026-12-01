@@ -26,7 +26,9 @@
     "pack:vscode": "npm run build:vscode && mkdir -p dist && cd ports/vscode && vsce package --no-dependencies --out ../../dist/arcubic-vscode-$npm_package_version.vsix",
     "dev:vscode": "node scripts/build-vscode.mjs --dev && cd dist/vscode-dev && vsce package --no-dependencies --out ../arcubic-vscode-dev.vsix && code --install-extension ../arcubic-vscode-dev.vsix --force",
     "test:react": "npm run build:react && tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --jsx react-jsx --skipLibCheck --strict tests/fixtures/react-toggle-types.tsx tests/fixtures/react-toggle.tsx",
-    "test:react:browser": "node tests/react-toggle-browser.mjs"
+    "test:react:browser": "node tests/react-toggle-browser.mjs",
+    "test:selects:browser": "node tests/select-browser.mjs",
+    "test:obsidian:selects": "node tests/obsidian-select-browser.mjs"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.0",
