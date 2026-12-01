@@ -110,3 +110,18 @@
 .arc-fuse-sizzle-tip{stroke:var(--amber-12);animation-duration:170ms;animation-direction:reverse}
 @keyframes arcubic-sizzle{0%{opacity:.9;stroke-width:64}20%{opacity:.55;stroke-width:48}45%{opacity:1;stroke-width:80}70%{opacity:.45;stroke-width:52}85%{opacity:.8;stroke-width:70}}
 @media(prefers-reduced-motion:reduce){.arc-fuse-sizzle{animation:none;opacity:.8}}
+
+.arcubic-ui .rt-Button.arc-toggle-button[data-state]{
+  background:var(--ui-face);color:var(--gray-12);
+  border-color:var(--ui-high) var(--ui-low) var(--ui-low) var(--ui-high);
+  box-shadow:var(--ui-bevel);
+}
+.arcubic-ui .rt-Button.arc-toggle-button[data-state=on]{
+  background:var(--accent-9);color:var(--accent-contrast);
+  border-color:var(--ui-accent-low) var(--ui-accent-high) var(--ui-accent-high) var(--ui-accent-low);
+  box-shadow:inset 1px 1px 0 var(--ui-accent-low),inset -1px -1px 0 var(--ui-accent-high);
+}
+.arcubic-ui .rt-Button.arc-toggle-button[data-state]:active:not(:disabled){
+  transform:translateY(1px);box-shadow:inset 1px 1px 0 var(--ui-low),inset -1px -1px 0 var(--ui-high);
+}
+.arcubic-ui .rt-Button.arc-toggle-button[data-state]:disabled{transform:none}

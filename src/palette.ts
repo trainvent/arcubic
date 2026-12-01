@@ -54,7 +54,14 @@ const hex = (c: Color) => c.to('srgb').toGamut({method: 'css'}).toString({format
 export function contrast(a: string, b: string) {
   return Color.contrast(new Color(a), new Color(b), 'WCAG21');
 }
-export function foreground(bg: string) { return contrast(bg, '#ffffff') > contrast(bg, '#101615') ? '#ffffff' : '#101615'; }
+const solidLabelLight = '#ffffff';
+const solidLabelDark = '#101615';
+const solidLabelFallback = '#000000';
+const minimumControlContrast = 4.5;
+export function foreground(bg: string) {
+  const preferred = contrast(bg, solidLabelLight) > contrast(bg, solidLabelDark) ? solidLabelLight : solidLabelDark;
+  return contrast(bg, preferred) >= minimumControlContrast ? preferred : solidLabelFallback;
+}
 export function createPalette(seeds: Seeds, mode: Mode) {
   const dark = mode === 'dark';
   // Achromatic surfaces: charcoal in dark mode, white in light mode.
@@ -108,7 +115,7 @@ export function themeTokens(seeds: Seeds, mode: Mode) {
     const native = key === 'gray' || key === 'green' || key === 'tomato' || key === 'blue' || isRadixSeed(key as keyof Seeds, seeds);
     const alpha = native ? nativeScale(key === 'gray' ? 'gray' : key as keyof typeof nativeScales, mode, true) : null;
     scale.forEach((value,i)=> {tokens[`--${key}-${i+1}`]=value; tokens[`--${key}-a${i+1}`]=alpha?.[i] ?? alphaColor(value,p.neutrals[0]);});
-    tokens[`--${key}-contrast`]=native ? (key === 'amber' ? '#21201c' : '#ffffff') : foreground(scale[8]);
+    tokens[`--${key}-contrast`]=foreground(scale[8]);
     const surfaces: Record<string, [string, string]> = {gray:['#ffffffcc','#20202080'],blue:['#f0f8ffcc','#10243e80'],teal:['#f0faf8cc','#13272580'],amber:['#fefae4cc','#271f1380'],orange:['#fff5e9cc','#271d1380'],green:['#f1faf4cc','#15251d80'],tomato:['#fff6f5cc','#2d191580']};
     tokens[`--${key}-surface`]=native ? surfaces[key][mode === 'dark' ? 1 : 0] : scale[1];
     tokens[`--${key}-indicator`]=scale[8];

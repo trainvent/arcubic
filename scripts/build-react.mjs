@@ -7,6 +7,7 @@ rmSync(out,{recursive:true,force:true});
 mkdirSync(`${out}/fonts`,{recursive:true});
 await build({entryPoints:['src/components/index.ts'],outfile:`${out}/index.js`,bundle:true,format:'esm',platform:'browser',packages:'external',jsx:'automatic',banner:{js:'"use client";'}});
 execFileSync('node_modules/.bin/tsc',['--declaration','--emitDeclarationOnly','--noEmit','false','--outDir',out,'--target','ES2022','--module','ESNext','--moduleResolution','Bundler','--jsx','react-jsx','--skipLibCheck','--strict','src/components/index.ts'],{stdio:'inherit'});
+writeFileSync(`${out}/index.d.ts`,"export * from './components/index';\n");
 copyFileSync('packages/core/arcubic-tokens.css',`${out}/tokens.css`);
 let fonts='';
 for(const [name,family,weights,styles] of [['chakra-petch','Chakra Petch',[400],['normal']],['lora','Lora',[400,700],['normal','italic']],['geist-mono','Geist Mono',[400],['normal']]]){

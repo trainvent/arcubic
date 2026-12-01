@@ -30,3 +30,12 @@ for(const mode of ['light','dark'])test(`${mode}: six graph colors stay distinct
  const stack=[4,5,1,2,3,6].map(i=>colors[i-1]);
  for(let i=1;i<stack.length;i++)assert.ok(new Color(stack[i-1]).deltaE(stack[i],'OK')*100>=15,`${stack[i-1]} vs ${stack[i]}`);
 });
+
+for(const mode of ['light','dark'])test(`${mode}: solid control labels meet text contrast for native and custom palettes`,()=>{
+ for(const seeds of [defaults,{teal:'#08c4b0',amber:'#eeb300',orange:'#c85620'}]){
+  const tokens=themeTokens(seeds,mode);
+  for(const family of ['gray','teal','amber','orange','green','tomato','blue']){
+   assert.ok(contrast(tokens[`--${family}-contrast`],tokens[`--${family}-9`])>=4.5,`${family} solid label`);
+  }
+ }
+});

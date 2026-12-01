@@ -14,3 +14,5 @@ export type {FuseProgressProps} from './FuseProgress';
 export type {SyncButtonProps} from './SyncButton';
 export {NativeSelect} from './NativeSelect';
 export type {NativeSelectProps} from './NativeSelect';
+export {ToggleButton} from './ToggleButton';
+export type {ToggleButtonProps} from './ToggleButton';

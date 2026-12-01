@@ -2,7 +2,7 @@
 
 Status: complete — 1 December 2026. The user approved the public CSS hooks and
 agent-run browser verification. Implemented the Obsidian adapter and Sports
-adoption; the optional React wrapper is tracked in `tasks/toggle-button-react.md`.
+adoption; the React wrapper was subsequently completed in `tasks/archive/toggle-button-react.md`.
 
 ## Completion evidence
 

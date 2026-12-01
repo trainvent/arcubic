@@ -78,7 +78,7 @@ SOFTWARE.
   --gray-a11: #0000009b;
   --gray-12: #202020;
   --gray-a12: #000000df;
-  --gray-contrast: #ffffff;
+  --gray-contrast: #101615;
   --gray-surface: #ffffffcc;
   --gray-indicator: #8d8d8d;
   --gray-track: #8d8d8d;
@@ -106,7 +106,7 @@ SOFTWARE.
   --teal-a11: #008573;
   --teal-12: #0d3d38;
   --teal-a12: #00332df2;
-  --teal-contrast: #ffffff;
+  --teal-contrast: #101615;
   --teal-surface: #f0faf8cc;
   --teal-indicator: #12a594;
   --teal-track: #12a594;
@@ -134,7 +134,7 @@ SOFTWARE.
   --amber-a11: #ab6400;
   --amber-12: #4f3422;
   --amber-a12: #341500dd;
-  --amber-contrast: #21201c;
+  --amber-contrast: #101615;
   --amber-surface: #fefae4cc;
   --amber-indicator: #ffc53d;
   --amber-track: #ffc53d;
@@ -162,7 +162,7 @@ SOFTWARE.
   --orange-a11: #cc4e00;
   --orange-12: #582d1d;
   --orange-a12: #431200e2;
-  --orange-contrast: #ffffff;
+  --orange-contrast: #101615;
   --orange-surface: #fff5e9cc;
   --orange-indicator: #f76b15;
   --orange-track: #f76b15;
@@ -190,7 +190,7 @@ SOFTWARE.
   --green-a11: #00713fde;
   --green-12: #193b2d;
   --green-a12: #002616e6;
-  --green-contrast: #ffffff;
+  --green-contrast: #101615;
   --green-surface: #f1faf4cc;
   --green-indicator: #30a46c;
   --green-track: #30a46c;
@@ -218,7 +218,7 @@ SOFTWARE.
   --tomato-a11: #cd2200ea;
   --tomato-12: #5c271f;
   --tomato-a12: #460900e0;
-  --tomato-contrast: #ffffff;
+  --tomato-contrast: #101615;
   --tomato-surface: #fff6f5cc;
   --tomato-indicator: #e54d2e;
   --tomato-track: #e54d2e;
@@ -246,7 +246,7 @@ SOFTWARE.
   --blue-a11: #006dcbf2;
   --blue-12: #113264;
   --blue-a12: #002359ee;
-  --blue-contrast: #ffffff;
+  --blue-contrast: #101615;
   --blue-surface: #f0f8ffcc;
   --blue-indicator: #0090ff;
   --blue-track: #0090ff;
@@ -348,7 +348,7 @@ SOFTWARE.
   --teal-a11: #0afed5d6;
   --teal-12: #adf0dd;
   --teal-a12: #b8ffebef;
-  --teal-contrast: #ffffff;
+  --teal-contrast: #101615;
   --teal-surface: #13272580;
   --teal-indicator: #12a594;
   --teal-track: #12a594;
@@ -376,7 +376,7 @@ SOFTWARE.
   --amber-a11: #ffca16;
   --amber-12: #ffe7b3;
   --amber-a12: #ffe7b3;
-  --amber-contrast: #21201c;
+  --amber-contrast: #101615;
   --amber-surface: #271f1380;
   --amber-indicator: #ffc53d;
   --amber-track: #ffc53d;
@@ -404,7 +404,7 @@ SOFTWARE.
   --orange-a11: #ffa057;
   --orange-12: #ffe0c2;
   --orange-a12: #ffe0c2;
-  --orange-contrast: #ffffff;
+  --orange-contrast: #101615;
   --orange-surface: #271d1380;
   --orange-indicator: #f76b15;
   --orange-track: #f76b15;
@@ -432,7 +432,7 @@ SOFTWARE.
   --green-a11: #46fea5d4;
   --green-12: #b1f1cb;
   --green-a12: #bbffd7f0;
-  --green-contrast: #ffffff;
+  --green-contrast: #101615;
   --green-surface: #15251d80;
   --green-indicator: #30a46c;
   --green-track: #30a46c;
@@ -460,7 +460,7 @@ SOFTWARE.
   --tomato-a11: #ff977d;
   --tomato-12: #fbd3cb;
   --tomato-a12: #ffd6cefb;
-  --tomato-contrast: #ffffff;
+  --tomato-contrast: #101615;
   --tomato-surface: #2d191580;
   --tomato-indicator: #e54d2e;
   --tomato-track: #e54d2e;
@@ -488,7 +488,7 @@ SOFTWARE.
   --blue-a11: #70b8ff;
   --blue-12: #c2e6ff;
   --blue-a12: #c2e6ff;
-  --blue-contrast: #ffffff;
+  --blue-contrast: #101615;
   --blue-surface: #10243e80;
   --blue-indicator: #0090ff;
   --blue-track: #0090ff;
