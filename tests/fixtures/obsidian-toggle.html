@@ -1,0 +1,28 @@
+<section aria-label="Toggle buttons">
+ <h2>Toggle buttons</h2>
+ <button type="button" class="arc-toggle-button" data-state="off" aria-pressed="false">Off</button>
+ <button type="button" class="arc-toggle-button" data-state="on" aria-pressed="true">On</button>
+ <button type="button" class="arc-toggle-button" data-state="off" aria-pressed="false" disabled>Disabled off</button>
+ <button type="button" class="arc-toggle-button" data-state="on" aria-pressed="true" disabled>Disabled on</button>
+ <button type="button" aria-pressed="true">Ordinary selection</button>
+</section>
+<section class="sports-analytics-note sports-analytics-show-properties" aria-label="Analytics disclosure">
+ <div class="sports-analytics-header">
+  <button type="button" class="sports-analytics-properties-toggle arc-toggle-button" data-state="on" aria-expanded="true" aria-controls="analytics-properties">Properties</button>
+ </div>
+ <div id="analytics-properties">Training properties</div>
+</section>
+<script>
+ for (const button of document.querySelectorAll('button.arc-toggle-button')) {
+  button.addEventListener('click', () => {
+   const region = document.getElementById(button.getAttribute('aria-controls'));
+   const on = region ? region.hidden : button.getAttribute('aria-pressed') !== 'true';
+   if (region) {
+    region.hidden = !on;
+    button.closest('.sports-analytics-note').classList.toggle('sports-analytics-show-properties', on);
+   }
+   button.dataset.state = on ? 'on' : 'off';
+   button.setAttribute(region ? 'aria-expanded' : 'aria-pressed', String(on));
+  });
+ }
+</script>

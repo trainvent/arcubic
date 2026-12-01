@@ -109,6 +109,23 @@ body:is(.theme-light,.theme-dark) button.mod-warning { background:var(--arc-obs-
 button:not(.clickable-icon):not(.checkbox-container):hover { filter:brightness(1.06); }
 button:not(.clickable-icon):not(.checkbox-container):active { transform:translateY(1px); box-shadow:var(--arc-pressed); }
 button:disabled, .dropdown:disabled { opacity:.45; cursor:not-allowed; filter:none; }
+/* Opt in explicitly: ordinary selected controls retain their subtle surface. */
+body:is(.theme-light,.theme-dark) button.arc-toggle-button[data-state] {
+  border-radius:var(--button-radius); border:1px solid;
+  border-color:var(--arc-edge-high) var(--arc-edge-low) var(--arc-edge-low) var(--arc-edge-high);
+  background:var(--arc-control-face); color:var(--text-normal); box-shadow:var(--arc-raised);
+}
+body:is(.theme-light,.theme-dark) button.arc-toggle-button[data-state="on"] {
+  background:var(--arc-obs-primary-9); color:var(--arc-obs-on-primary);
+  border-color:var(--arc-accent-low) var(--arc-accent-high) var(--arc-accent-high) var(--arc-accent-low);
+  box-shadow:inset 1px 1px 0 var(--arc-accent-low),inset -1px -1px 0 var(--arc-accent-high);
+}
+body:is(.theme-light,.theme-dark) button.arc-toggle-button[data-state]:active:not(:disabled) {
+  transform:translateY(1px); box-shadow:var(--arc-pressed);
+}
+body:is(.theme-light,.theme-dark) button.arc-toggle-button[data-state]:disabled {
+  transform:none; filter:none;
+}
 .clickable-icon { border-radius:0; }
 .clickable-icon:hover { background:var(--gray-4); }
 input[type=text],input[type=search],input[type=email],input[type=number],input[type=password],textarea {

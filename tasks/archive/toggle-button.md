@@ -1,8 +1,32 @@
 # Toggle button
 
-Status: planned. Component name and on/off appearance agreed with the user on
-1 December 2026. This task specifies future work; it does not implement or release
-an API.
+Status: complete — 1 December 2026. The user approved the public CSS hooks and
+agent-run browser verification. Implemented the Obsidian adapter and Sports
+adoption; the optional React wrapper is tracked in `tasks/toggle-button-react.md`.
+
+## Completion evidence
+
+- Added opt-in neutral off / solid-primary on styling using existing colour and
+  depth roles; regenerated the Obsidian distribution through its build script.
+- Added an interactive fixture and browser checks covering light/dark modes,
+  native CSS, both Sports stylesheet orders, primary overrides, reduced motion,
+  mouse/keyboard activation, focus, disabled controls and disclosure semantics.
+- Sports derives `data-state`, `aria-expanded` and stable `aria-controls` targets
+  from actual view visibility. Scoped observers handle controls and regions
+  attached after rendering, and disconnect on view close/plugin unload.
+- Removed Sports' local primary-fill override; its native-theme fallback uses
+  inset borders and semibold text while retaining native colours.
+- Verified both Sports language sandboxes in Reading View and Live Preview,
+  including initial state, range redraws and note navigation; restored their
+  original notes, modes and Properties visibility. Background preview frames
+  were explicitly flushed by the native test driver before visual assertions.
+- Passed the Obsidian build, lint (five previously documented warnings), native
+  unit checks, 16 toggle browser contexts and 728 existing colour checks. Sports
+  passed build, changed-file lint/type checks and all 394 regression tests.
+- Documented usage in `docs/dev/obsidian.md`, `ports/obsidian/README.md` and Sports'
+  Analytics developer guide. No release or push was performed.
+
+The original implementation brief follows for context.
 
 ## Goal
 

@@ -112,6 +112,51 @@ and after the theme. The native stylesheet is required to exercise real host spe
 `--plugin-css` is optional. Playwright Core is a development-only driver; no browser
 or npm package is shipped in the theme.
 
+## Toggle button
+
+Opt a native `button` into persistent on/off styling with `arc-toggle-button` and
+`data-state="on"` or `data-state="off"`. Off uses the neutral raised face; on uses
+`--arc-obs-primary-9`, `--arc-obs-on-primary` and inset accent edges. Existing
+selected controls retain their subtle surface unless explicitly opted in.
+Hover, transient press, focus and disabled styling remain separate from state.
+Override both solid-primary and contrast-foreground roles together to retain
+readable contrast. No new palette tokens are introduced.
+
+The application owns the state and click handler. Update the visual hook and the
+appropriate ARIA state together. Use `aria-pressed` for a toggle action; keep a
+stable label and an accessible name for icon-only buttons. Use disclosure semantics
+for a button that shows a region:
+
+```html
+<button type="button" class="arc-toggle-button" data-state="off"
+        aria-expanded="false" aria-controls="training-properties">Properties</button>
+<div id="training-properties" hidden>Training properties</div>
+```
+
+```js
+function renderProperties(visible) {
+  properties.hidden = !visible;
+  button.dataset.state = visible ? 'on' : 'off';
+  button.setAttribute('aria-expanded', String(visible));
+}
+```
+
+Use the actual visibility state as the input; `data-state` is never a separate
+application flag. The controlled region ID must remain unique and stable across
+button redraws. Do not add switch semantics or `aria-pressed` to a disclosure.
+
+`tests/fixtures/obsidian-toggle.html` contains interactive toggle and Properties
+examples, including disabled on/off states. Verify hover and keyboard focus in
+both modes with the installed Obsidian stylesheet and optional plugin CSS:
+
+```sh
+node tests/obsidian-toggle-browser.mjs --native-css /path/to/Obsidian/app.css --plugin-css /path/to/plugin/styles.css
+```
+
+This checks fill persistence, native mouse/Enter/Space activation, focus, depth,
+disabled states, text contrast, primary overrides and reduced motion, with plugin
+CSS before and after the theme. Browser use requires the user's explicit choice.
+
 ## Native typography sizing
 
 Arcubic supplies font families and colors while Obsidian supplies sizes for reading,
