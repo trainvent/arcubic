@@ -16,6 +16,11 @@ try{
   const page=await browser.newPage({viewport:{width,height:700},reducedMotion:'reduce'});
   await page.setContent(`<style>${native}</style>${order==='before'?`<style>${plugin}</style>`:''}<style>${theme}</style>${order==='after'?`<style>${plugin}</style>`:''}<style>body{padding:24px;overflow:auto}</style><body class="theme-${mode}">${fixture}</body>`);
   const select=page.getByRole('combobox',{name:'Date range'});
+  for(const field of await page.getByRole('combobox').all()){
+   const indicator=await field.evaluate(e=>({appearance:getComputedStyle(e).appearance,image:getComputedStyle(e).backgroundImage}));
+   assert.equal(indicator.appearance,'base-select');
+   assert.equal(indicator.image,'none','Enhanced selects must not also paint the Obsidian background arrow');
+  }
   await select.evaluate(e=>e.addEventListener('change',()=>e.dataset.changed=e.value));
   await select.click();
   const appearance=await select.evaluate(e=>({open:e.matches(':open'),appearance:getComputedStyle(e).appearance,rows:[...e.options].map(o=>{

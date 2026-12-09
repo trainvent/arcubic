@@ -173,7 +173,9 @@ npm run test:obsidian:selects -- --native-css /path/to/Obsidian/app.css --plugin
 
 This exercises real host CSS in both plugin cascade orders, light/dark modes and
 wide/narrow viewports. It checks option contrast, geometry, native selection
-and change events, disabled options and keyboard dismissal. Native sandbox tests
+and change events, disabled options and keyboard dismissal. It also checks native
+`.dropdown` fields to prevent Obsidian's background arrow from appearing alongside
+the enhanced picker icon in dark mode. Native sandbox tests
 suppress saves while exercising range redraws, then restore the original range
 and appearance.
 

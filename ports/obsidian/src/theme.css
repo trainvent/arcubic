@@ -80,7 +80,7 @@ button:not(.clickable-icon):not(.checkbox-container):where(:not([aria-pressed="t
   background-color:var(--arc-control-face); color:var(--text-normal); box-shadow:var(--arc-raised);
   font-weight:400; transition:filter .12s ease;
 }
-/* Keep the native dropdown indicator in one reserved slot. Never reset its image. */
+/* Reserve space for the host's fallback dropdown indicator. */
 select.dropdown, select {
   background-repeat:no-repeat;
   background-position:right 6px center;
@@ -102,7 +102,8 @@ select option { background:var(--gray-2); color:var(--text-normal); }
 @supports (appearance:base-select) {
   body:is(.theme-light,.theme-dark) select:where(:not([multiple]):not([size]),[size="1"]:not([multiple])),
   body:is(.theme-light,.theme-dark) select:where(:not([multiple]):not([size]),[size="1"]:not([multiple]))::picker(select) { appearance:base-select; }
-  body:is(.theme-light,.theme-dark) select:where(:not([multiple]):not([size]),[size="1"]:not([multiple])) {
+  /* Outrank Obsidian's .theme-dark .dropdown background arrow. */
+  body:is(.theme-light,.theme-dark) :is(select.dropdown,select):where(:not([multiple]):not([size]),[size="1"]:not([multiple])) {
     display:inline-flex; align-items:center; justify-content:space-between;
     background-image:none; padding-inline:var(--arc-select-padding); gap:var(--arc-select-padding);
   }
