@@ -155,10 +155,10 @@
 .arc-fuse-progress{display:inline-flex;flex:none;width:var(--fuse-size);height:var(--fuse-size);vertical-align:middle;color:inherit}
 .arc-fuse-progress svg{display:block;width:100%;height:100%;overflow:visible;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .arc-fuse-sizzles{stroke:var(--amber-10)}
-.arc-fuse-sizzle{animation:arcubic-sizzle 230ms steps(1) infinite}
-.arc-fuse-sizzle-tip{stroke:var(--amber-12);animation-duration:170ms;animation-direction:reverse}
-@keyframes arcubic-sizzle{0%{opacity:.9;stroke-width:64}20%{opacity:.55;stroke-width:48}45%{opacity:1;stroke-width:80}70%{opacity:.45;stroke-width:52}85%{opacity:.8;stroke-width:70}}
-@media(prefers-reduced-motion:reduce){.arc-fuse-sizzle{animation:none;opacity:.8}}
+.arc-fuse-sizzle{animation:arcubic-sizzle var(--fuse-sizzle-duration) steps(1) infinite}
+.arc-fuse-sizzle-tip{stroke:var(--amber-12);animation-duration:var(--fuse-tip-duration);animation-direction:reverse}
+@keyframes arcubic-sizzle{0%{opacity:var(--fuse-opacity-0);stroke-width:var(--fuse-width-0)}20%{opacity:var(--fuse-opacity-1);stroke-width:var(--fuse-width-1)}45%{opacity:var(--fuse-opacity-2);stroke-width:var(--fuse-width-2)}70%{opacity:var(--fuse-opacity-3);stroke-width:var(--fuse-width-3)}85%{opacity:var(--fuse-opacity-4);stroke-width:var(--fuse-width-4)}}
+@media(prefers-reduced-motion:reduce){.arc-fuse-sizzle{animation:none;opacity:var(--fuse-reduced-opacity)}}
 
 .arcubic-ui .rt-Button.arc-toggle-button[data-state]{
   background:var(--ui-face);color:var(--gray-12);

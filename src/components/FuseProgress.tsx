@@ -11,7 +11,13 @@ export const FuseProgress=forwardRef<HTMLSpanElement,FuseProgressProps>(({value,
  const done=Math.min(Math.max(value,0),100);
  const burning=done>0&&done<100;
  const sizzle=Math.min(fuseProgress.sizzleLength,done);
- return <span {...props} ref={ref} className={['arc-fuse-progress',className].filter(Boolean).join(' ')} style={{'--fuse-size':`${sizes[size]}px`,...props.style} as CSSProperties} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done)}>
+ return <span {...props} ref={ref} className={['arc-fuse-progress',className].filter(Boolean).join(' ')} style={{'--fuse-size':`${sizes[size]}px`,
+   '--fuse-sizzle-duration':`${fuseProgress.sizzleDurationMs}ms`,
+   '--fuse-tip-duration':`${fuseProgress.tipDurationMs}ms`,
+   '--fuse-reduced-opacity':fuseProgress.reducedOpacity,
+   ...Object.fromEntries(fuseProgress.sizzleFrames.flatMap((frame,i)=>[
+    [`--fuse-opacity-${i}`,frame.opacity],[`--fuse-width-${i}`,frame.width],
+   ])),...props.style} as CSSProperties} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done)}>
   <svg viewBox={fuseProgress.viewBox} fill="none" aria-hidden="true">
    <path d={loader.route} pathLength="100" strokeWidth={fuseProgress.strokeWidth} strokeDasharray={`${done} 200`}/>
    {burning&&<g className="arc-fuse-sizzles">

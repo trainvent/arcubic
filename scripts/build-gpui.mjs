@@ -1,7 +1,7 @@
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import Color from 'colorjs.io';
 import {defaults, themeTokens} from '../src/palette.ts';
-import {bevel, geometry, loader, typography} from '../src/core/design.ts';
+import {bevel, geometry, loader, fuseProgress, syncTrace, typography} from '../src/core/design.ts';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const out = new URL('../ports/gpui/', import.meta.url);
@@ -195,6 +195,31 @@ function arcubicExtras(t, mode) {
         thumb: [s(accent, 11), s(accent, 9)],
       },
       focus: s(accent, 9),
+    },
+    fuse_progress: {
+      view_box: fuseProgress.viewBox.split(' ').map(Number),
+      stroke_width: fuseProgress.strokeWidth,
+      sizzle_length: fuseProgress.sizzleLength / 100,
+      sizzle_color: s('amber', 10),
+      tip_color: s('amber', 12),
+      sizzle_duration: fuseProgress.sizzleDurationMs / 1000,
+      tip_duration: fuseProgress.tipDurationMs / 1000,
+      reduced_opacity: fuseProgress.reducedOpacity,
+      frames: fuseProgress.sizzleFrames,
+    },
+    refresh: {
+      view_box: syncTrace.viewBox.split(' ').map(Number),
+      route_svg: syncTrace.route,
+      stroke_width: syncTrace.strokeWidth,
+      fuse_ratio: syncTrace.dash,
+      arrow: syncTrace.arrow.split(/[, ]/).map(Number),
+      duration: syncTrace.durationSeconds,
+    },
+    progress_bar: {
+      background: s('gray', 1),
+      border_high: s('gray', 7),
+      border_low: mode === 'light' ? '#fff' : s('gray', 3),
+      border_width: geometry.border,
     },
     loader: {
       view_box: loader.viewBox.split(' ').map(Number),

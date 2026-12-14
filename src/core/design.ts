@@ -74,6 +74,16 @@ export const fuseProgress = {
  strokeWidth: 41,
  /** Share of the route at the burning end that sizzles. */
  sizzleLength: 4.5,
+ sizzleDurationMs: 230,
+ tipDurationMs: 170,
+ reducedOpacity: 0.8,
+ sizzleFrames: [
+  {at: 0, opacity: 0.9, width: 64},
+  {at: 0.2, opacity: 0.55, width: 48},
+  {at: 0.45, opacity: 1, width: 80},
+  {at: 0.7, opacity: 0.45, width: 52},
+  {at: 0.85, opacity: 0.8, width: 70},
+ ],
 } as const;
 /** The triangle fuse as a CSS `url()`: a dash travelling along the route. Used as a
  * mask, so the loader takes the colour of whatever it replaces. It keeps moving under reduced
