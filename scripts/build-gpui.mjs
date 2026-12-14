@@ -253,4 +253,7 @@ const themeSet = {
 
 mkdirSync(out, {recursive: true});
 writeFileSync(new URL('arcubic.json', out), JSON.stringify(themeSet, null, 2) + '\n');
-console.log('Built ports/gpui/arcubic.json');
+const rustAssets = new URL('../ports/gpui/rust/assets/', import.meta.url);
+mkdirSync(rustAssets, {recursive: true});
+writeFileSync(new URL('arcubic.json', rustAssets), JSON.stringify(themeSet, null, 2) + '\n');
+console.log('Built ports/gpui/arcubic.json and Rust component artwork');
