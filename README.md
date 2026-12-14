@@ -4,7 +4,7 @@
 
 <img src="https://raw.githubusercontent.com/trainvent/arcubic/main/public/title.svg" alt="Arcubic — three colors, one curve" width="1200"/>
 
-Teal, amber and burnt orange on neutral grayscale surfaces. A design system with square panels, raised controls, inset fields and a sliding triangle switch, available for Obsidian, React, VS Code and terminals.
+Teal, amber and burnt orange on neutral grayscale surfaces. A design system with square panels, raised controls, inset fields and a sliding triangle switch, available for Obsidian, React, VS Code, GPUI Kit and terminals.
 
 ## Obsidian
 
@@ -53,6 +53,10 @@ The package includes React 19 components, TypeScript declarations, light and dar
 
 Install **Arcubic** from the VS Code Marketplace or Open VSX. It has Arcubic Light and Dark, and an optional stylesheet for raised buttons and the triangle loader. See the [VS Code guide](ports/vscode/README.md).
 
+## GPUI Kit
+
+Arcubic Light/Dark themes and reusable Rust components on GPUI Kit Base: spinner, compact/bar progress, refresh and buttons with automatic loading indicators. Download the GPUI archive from the [latest release](https://github.com/trainvent/arcubic/releases/latest), or follow the [GPUI component guide](ports/gpui/rust/README.md).
+
 ## Terminal
 
 Download the terminal palette from the [latest release](https://github.com/trainvent/arcubic/releases/latest). See the [terminal guide](ports/terminal/README.md).
@@ -71,4 +75,4 @@ Report problems through [GitHub issues](https://github.com/trainvent/arcubic/iss
 
 Arcubic is an alpha release. Its code is [MIT licensed](LICENSE); bundled fonts retain their OFL licenses. The name, logo and triangle loader are Trainvent [trademarks](TRADEMARKS.md).
 
-The shared fuse-animation tokens, GPUI loading/progress/refresh exports, reduced-motion refresh behavior, and the reusable GPUI Base component crate with its preview, integration checks and documentation were created or revised with AI assistance from OpenAI.
+The shared fuse-animation tokens, GPUI loading/progress/refresh exports, reduced-motion refresh behavior, and the reusable GPUI Base component crate with its preview, integration checks, documentation and release packaging were created or revised with AI assistance from OpenAI.

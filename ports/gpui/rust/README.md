@@ -2,6 +2,15 @@
 
 Application-owned loading, compact/bar progress, refresh and buttons, built on unmodified GPUI Kit Base. Theme artwork and tokens come from the shared Arcubic export. No ThemeRegistry renderer hooks or GPUI Kit fork are used.
 
+Use the component crate from this release in your app:
+
+```toml
+[dependencies]
+arcubic-gpui = { git = "https://github.com/trainvent/arcubic", tag = "0.8.0" }
+```
+
+Alternatively, extract the GPUI release archive and use its `Arcubic/rust` directory as a path dependency. The component crate has its own version, currently 0.1.0; Arcubic's overall release is 0.8.0.
+
 ```rust,ignore
 let theme = arcubic_gpui::Theme::bundled().remove(0);
 arcubic_gpui::Spinner::new(theme.clone());

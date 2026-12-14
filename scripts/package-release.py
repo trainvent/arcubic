@@ -55,5 +55,29 @@ if not vscode_package.exists():
     raise SystemExit('Build the VS Code extension with npm run pack:vscode first.')
 shutil.copy2(vscode_package, out / vscode_package.name)
 shutil.copy2(root / 'ports/vscode/arcubic-vscode.css', out / 'arcubic-vscode.css')
+# Keep the GPUI download self-contained and limited to public theme/component files.
+gpui = root / 'ports/gpui'
+gpui_files = {
+    'Arcubic/arcubic.json': gpui / 'arcubic.json',
+    'Arcubic/README.md': gpui / 'README.md',
+    'Arcubic/LICENSE': root / 'LICENSE',
+    'Arcubic/TRADEMARKS.md': root / 'TRADEMARKS.md',
+}
+crate = gpui / 'rust'
+for name in ('Cargo.toml', 'Cargo.lock', 'README.md', 'LICENSE', 'TRADEMARKS.md'):
+    gpui_files[f'Arcubic/rust/{name}'] = crate / name
+for pattern in ('src/*.rs', 'tests/*.rs', 'examples/*.rs', 'assets/*.json'):
+    for path in sorted(crate.glob(pattern)):
+        gpui_files[f'Arcubic/rust/{path.relative_to(crate).as_posix()}'] = path
+for screenshot in sorted((gpui / 'screenshots').glob('*.png')):
+    gpui_files[f'Arcubic/screenshots/{screenshot.name}'] = screenshot
+with zipfile.ZipFile(out / f'arcubic-gpui-{tag}.zip', 'w', compression=zipfile.ZIP_DEFLATED) as z:
+    for name, path in gpui_files.items():
+        info = zipfile.ZipInfo(name, (2026, 10, 28, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o100644 << 16
+        z.writestr(info, path.read_bytes())
+for screenshot in sorted((gpui / 'screenshots').glob('*.png')):
+    shutil.copy2(screenshot, out / screenshot.name)
 assets = sorted(p for p in out.iterdir() if p.is_file())
 print(f'Packaged {archive.name} and {len(assets)-1} companion assets in {out}')

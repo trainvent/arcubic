@@ -22,3 +22,5 @@ Each theme also has an `arcubic` section with what GPUI Kit's format can't hold;
 - `progress_bar`: the existing square inset track's background and border roles. Use the standard progress color for the fill and preserve the application's measured value and direction.
 
 These are artwork tokens, not serialized Rust callbacks. The reusable `rust/` crate builds loading, progress (compact/bar), refresh and buttons on unmodified GPUI Kit Base and reads these exported values. Applications choose the theme variant in their own UI layer; no ThemeRegistry renderer hooks are required. See [the Rust component guide](rust/README.md).
+
+The GPUI release download includes both this export and the Rust source. Native preview screenshots: [Arcubic light](screenshots/theme-indicator-light.png), [Arcubic dark](screenshots/theme-indicator-dark.png), [standard light](screenshots/theme-indicator-standard-light.png), [standard dark](screenshots/theme-indicator-standard-dark.png).
