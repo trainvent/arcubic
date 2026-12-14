@@ -71,4 +71,4 @@ Report problems through [GitHub issues](https://github.com/trainvent/arcubic/iss
 
 Arcubic is an alpha release. Its code is [MIT licensed](LICENSE); bundled fonts retain their OFL licenses. The name, logo and triangle loader are Trainvent [trademarks](TRADEMARKS.md).
 
-The shared fuse-animation tokens and GPUI loading, progress and refresh export additions were revised with AI assistance from OpenAI.
+The shared fuse-animation tokens, GPUI loading/progress/refresh exports, and reduced-motion refresh behavior and regression checks were revised with AI assistance from OpenAI.

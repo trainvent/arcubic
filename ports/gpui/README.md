@@ -18,7 +18,7 @@ Each theme also has an `arcubic` section with what GPUI Kit's format can't hold;
 - `loader`: the triangle fuse. `route` is the triangle's polyline as flat x, y pairs inside `view_box` (x, y, width, height); a dash of `fuse_ratio` of the route's length, `stroke_width` wide with round ends, travels along it once every `duration` seconds. Draw it in the colour of whatever it replaces, never draw the route itself, and freeze the initial dash under reduced motion.
 
 - `fuse_progress`: the determinate triangle's view box, stroke, burning-end length, colors and shared stepped sizzle keyframes. Its route is `loader.route`; draw from the start to the measured percentage, with no sizzle at 0 or 100%.
-- `refresh`: the existing sync SVG route, arrow polygon, dash ratio, stroke and duration. It includes the enclosing circle; reduced motion uses the full stationary route, as in the React sync control.
+- `refresh`: the existing sync SVG route, arrow polygon, dash ratio, stroke and duration. It includes the enclosing circle; reduced motion freezes the initial dash and its leading arrow, as in the React sync control.
 - `progress_bar`: the existing square inset track's background and border roles. Use the standard progress color for the fill and preserve the application's measured value and direction.
 
 These are artwork tokens, not serialized Rust callbacks. A GPUI application registers its loading, progress (compact/bar) and refresh adapters with ThemeRegistry and reads these exported values.
