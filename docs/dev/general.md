@@ -54,7 +54,7 @@ npm run build:themes
 npm run build:react
 ```
 
-The preview has Web, Terminal, Interface and Components pages, with light and dark modes. `build:themes` regenerates the plain CSS tokens, Obsidian theme, terminal palette, GPUI and VS Code themes; `pack:vscode` builds the VS Code extension; `build:react` builds the npm package. `pack:react` creates its installable archive, and `package:release` assembles the GitHub downloads.
+The preview opens on Interface, with an interactive Obsidian workspace study and captured native GPUI Kit previews. Components, Palette and Terminal remain directly accessible from the navigation. All views support light and dark modes. `build:themes` regenerates the plain CSS tokens, Obsidian theme, terminal palette, GPUI and VS Code themes; `pack:vscode` builds the VS Code extension; `build:react` builds the npm package. `pack:react` creates its installable archive, and `package:release` assembles the GitHub downloads.
 
 The root `manifest.json`, `theme.css` and `versions.json` are generated Obsidian distribution files. Native source stays in `ports/obsidian/`; web components stay independent.
 
