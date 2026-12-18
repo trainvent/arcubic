@@ -17,6 +17,11 @@ const config = {
   timeout: 180_000,
   startupFile: 'src/design.ts',
   modes: ['dark', 'light'],
+  stylesheet: join(root, 'ports/vscode/arcubic-vscode.css'),
+  fonts: [
+    {family: 'Chakra Petch', path: 'node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-400-normal.woff2'},
+    {family: 'Geist Mono', path: 'node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2'},
+  ],
 };
 const version = execFileSync(config.code, ['--version'], {encoding: 'utf8'}).trim().split(/\r?\n/);
 const commit = version.find(line => /^[a-f0-9]{40}$/.test(line));
@@ -51,6 +56,7 @@ try {
   await copyFile(join(root, 'src/core/text-colors.ts'), join(workspace, 'src/text-colors.ts'));
   await writeFile(join(workspace, '.vscode/settings.json'), JSON.stringify({
     'editor.fontSize': 15,
+    'editor.fontFamily': 'Geist Mono',
     'editor.minimap.enabled': false,
     'editor.wordWrap': 'on',
     'editor.stickyScroll.enabled': false,
@@ -100,7 +106,7 @@ try {
   await page.goto(url, {timeout: config.timeout});
   await page.locator('.monaco-workbench').waitFor({timeout: config.timeout});
 
-  // Load only the published color definitions; the optional desktop CSS extension is not executed.
+  // Register the color definitions without running the desktop extension entry point.
   const extension = join(config.cache, 'serve-web', commit, 'extensions/theme-arcubic');
   const manifest = JSON.parse(await readFile(join(root, 'ports/vscode/package.json'), 'utf8'));
   delete manifest.main;
@@ -112,6 +118,15 @@ try {
   await writeFile(join(extension, 'package.json'), JSON.stringify(manifest));
   await page.reload();
   await page.locator('.monaco-workbench').waitFor();
+  const fontCSS = await Promise.all(config.fonts.map(async (font, index) => {
+    const data = await readFile(join(root, font.path));
+    const url = new URL(`/arcubic-preview-fonts/${index}.woff2`, page.url()).href;
+    await page.route(url, route => route.fulfill({contentType: 'font/woff2', body: data}));
+    return `@font-face{font-family:'${font.family}';font-style:normal;font-weight:400;src:url('${url}') format('woff2');font-display:block}`;
+  }));
+  await page.addStyleTag({content: fontCSS.join('\n')});
+  await page.addStyleTag({path: config.stylesheet});
+  await page.evaluate(families => Promise.all(families.map(family => document.fonts.load(`13px "${family}"`))), config.fonts.map(font => font.family));
   const banner = page.getByRole('button', {name: 'Close Banner', exact: true});
   if (await banner.isVisible()) await banner.click();
   const secondary = page.getByRole('button', {name: 'Toggle Secondary Side Bar (Ctrl+Alt+B)', exact: true});
@@ -123,6 +138,12 @@ try {
   await page.getByRole('tab', {name: 'design.ts', exact: true}).waitFor();
   await page.getByRole('treeitem', {name: 'src', exact: true}).dblclick();
   await page.getByRole('treeitem', {name: 'design.ts', exact: true}).click();
+  await page.getByRole('tab', {name: 'design.ts', exact: true}).dblclick();
+  await page.keyboard.press('Control+p');
+  await quickOpen.fill('src/text-colors.ts');
+  await page.getByRole('option', {name: /text-colors\.ts src/}).click();
+  await page.getByRole('tab', {name: 'text-colors.ts', exact: true}).dblclick();
+  await page.getByRole('tab', {name: 'design.ts', exact: true}).click();
   await page.locator('.view-lines').getByText('export const typography = {', {exact: false}).waitFor();
 
   for (const mode of config.modes) {
@@ -137,11 +158,25 @@ try {
       const token = [...document.querySelectorAll('.view-line span')].find(element => !element.childElementCount && element.textContent.trim().startsWith('export'));
       return token && getComputedStyle(token).color === `rgb(${expected.join(', ')})`;
     }, rgb);
+    const interfaceStyle = await page.locator('.monaco-workbench').evaluate(element => {
+      const inactive = element.querySelector('.tabs-container > .tab:not(.active)');
+      const folder = element.querySelector('.monaco-tl-twistie.collapsible:not(.collapsed)');
+      return {
+        font: getComputedStyle(element).fontFamily,
+        radius: getComputedStyle(element).getPropertyValue('--vscode-cornerRadius-medium').trim(),
+        tabBevel: inactive && getComputedStyle(inactive).boxShadow,
+        folderMarker: folder && getComputedStyle(folder, '::before').width,
+      };
+    });
+    assert.ok(interfaceStyle.font.includes('Chakra Petch'), 'The Arcubic interface font must be applied.');
+    assert.equal(interfaceStyle.radius, '0', 'The Arcubic surface geometry must be applied.');
+    assert.ok(interfaceStyle.tabBevel && interfaceStyle.tabBevel !== 'none', 'Inactive tabs must have Arcubic bevels.');
+    assert.equal(interfaceStyle.folderMarker, '3px', 'Expanded folders must use Arcubic markers.');
     if (await banner.isVisible()) await banner.click();
     await page.locator('.quick-input-widget').waitFor({state: 'hidden'});
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path: join(captures, `arcubic-${mode}.png`), animations: 'disabled', caret: 'hide'});
-    console.log(`Verified Arcubic ${mode}: editor content visible, correct theme and background; screenshot captured.`);
+    console.log(`Verified Arcubic ${mode}: editor content visible, correct colors, fonts, square surfaces, tab bevels and folder markers; screenshot captured.`);
   }
   await mkdir(config.output, {recursive: true});
   for (const mode of config.modes) await copyFile(join(captures, `arcubic-${mode}.png`), join(config.output, `arcubic-${mode}.png`));

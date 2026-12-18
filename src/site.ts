@@ -22,4 +22,5 @@ export const projectLinks = {
   obsidian: 'obsidian://show-theme?name=Arcubic',
   gpui: 'https://github.com/trainvent/arcubic/tree/main/ports/gpui/rust',
   vscode: 'https://marketplace.visualstudio.com/items?itemName=trainvent.arcubic',
+  vscodeGuide: 'https://github.com/trainvent/arcubic/blob/main/ports/vscode/README.md#raised-buttons-and-the-triangle-loader-optional',
 };

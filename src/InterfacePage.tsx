@@ -28,10 +28,11 @@ const copy = {
   defaultFile: 'Getting started', defaultPath: 'Arcubic/Guide/Getting started', tag: 'design',
   nativeAlt: 'Arcubic GPUI Kit native preview showing triangle loaders, progress controls and refresh indicators',
   nativeCaption: 'Captured in the native GPUI Kit app.',
-  vscodeDescription: 'Arcubic colors for your editor and workspace.',
+  vscodeDescription: 'Square panels, raised tabs and a familiar editor.',
   vscodeInstall: 'Get the VS Code theme',
-  vscodeAlt: 'VS Code with the Arcubic color theme, file explorer and TypeScript editor',
-  vscodeCaption: 'Captured in VS Code for the Web with the Arcubic color theme.',
+  vscodeAlt: 'VS Code with Arcubic fonts, square panels, raised tabs, folder markers and TypeScript editor',
+  vscodeCaption: 'Arcubic colors and optional interface styles in VS Code for the Web.',
+  vscodeSetup: 'Interface setup',
 };
 const workspaceDefaults = {lineWidth: 64, minLineWidth: 40, maxLineWidth: 80, sidebarMinWidth: 481};
 const initialText = `${copy.noteLead}\n\n${copy.noteBody}`;
@@ -76,7 +77,7 @@ function NoteWorkspace() {
 const platforms = {
   obsidian: {label: copy.obsidian, description: copy.obsidianDescription, href: projectLinks.obsidian, action: copy.install},
   gpui: {label: copy.gpui, description: copy.gpuiDescription, href: projectLinks.gpui, action: copy.guide, images: {dark: gpuiDark, light: gpuiLight}, alt: copy.nativeAlt, caption: copy.nativeCaption},
-  vscode: {label: copy.vscode, description: copy.vscodeDescription, href: projectLinks.vscode, action: copy.vscodeInstall, images: {dark: vscodeDark, light: vscodeLight}, alt: copy.vscodeAlt, caption: copy.vscodeCaption},
+  vscode: {label: copy.vscode, description: copy.vscodeDescription, href: projectLinks.vscode, action: copy.vscodeInstall, images: {dark: vscodeDark, light: vscodeLight}, alt: copy.vscodeAlt, caption: copy.vscodeCaption, setup: projectLinks.vscodeGuide},
 };
 type Platform = keyof typeof platforms;
 
@@ -89,6 +90,6 @@ export function InterfacePage({mode}: {mode: Mode}) {
     <p className="interface-description">{selected.description}</p>
     <div hidden={platform !== 'obsidian'}><NoteWorkspace/></div>
     {'images' in selected && <figure className="interface-native"><img src={selected.images[mode]} alt={selected.alt}/><figcaption>{selected.caption}</figcaption></figure>}
-    <div className="interface-bottom"><Button asChild variant="soft"><a href={selected.href}>{selected.action}<ArrowUpRight size={14}/></a></Button><a href={projectLinks.source}>{copy.source}<ArrowUpRight size={14}/></a></div>
+    <div className="interface-bottom"><Button asChild variant="soft"><a href={selected.href}>{selected.action}<ArrowUpRight size={14}/></a></Button><a href={'setup' in selected ? selected.setup : projectLinks.source}>{'setup' in selected ? copy.vscodeSetup : copy.source}<ArrowUpRight size={14}/></a></div>
   </main>;
 }
