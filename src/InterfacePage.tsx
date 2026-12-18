@@ -4,8 +4,8 @@ import {Button, Switch} from './components';
 import {Explorer} from './Explorer';
 import type {Mode} from './palette';
 import {projectLinks} from './site';
-import gpuiDark from '../ports/gpui/screenshots/theme-indicator-dark.png';
-import gpuiLight from '../ports/gpui/screenshots/theme-indicator-light.png';
+import gpuiDark from '../ports/gpui/screenshots/sandbox-dark.png';
+import gpuiLight from '../ports/gpui/screenshots/sandbox-light.png';
 import vscodeDark from '../ports/vscode/screenshots/arcubic-dark.png';
 import vscodeLight from '../ports/vscode/screenshots/arcubic-light.png';
 
@@ -15,7 +15,7 @@ const copy = {
   platforms: 'Choose an app',
   obsidian: 'Obsidian', gpui: 'GPUI Kit', vscode: 'VS Code',
   obsidianDescription: 'An interactive workspace study for notes, reading and everyday controls.',
-  gpuiDescription: 'A native preview of the GPUI Kit loading and progress components.',
+  gpuiDescription: 'Native controls, tactile buttons and progress indicators in one workspace.',
   install: 'Use in Obsidian', guide: 'Get GPUI Kit components', source: 'Source on GitHub',
   previewLabel: 'Obsidian workspace study',
   workspace: 'Arcubic notes', search: 'Find a note…', newNote: 'New note', untitled: 'Untitled note',
@@ -26,8 +26,8 @@ const copy = {
   noteBody: 'Keep the structure clear. Use color with intent. Give a good idea room to grow.',
   callout: 'Start with what matters.', calloutBody: 'A note, a thought, a little room to focus.',
   defaultFile: 'Getting started', defaultPath: 'Arcubic/Guide/Getting started', tag: 'design',
-  nativeAlt: 'Arcubic GPUI Kit native preview showing triangle loaders, progress controls and refresh indicators',
-  nativeCaption: 'Captured in the native GPUI Kit app.',
+  nativeAlt: 'Native Arcubic GPUI Kit sandbox with buttons, text input, selection controls, sliders and triangle indicators',
+  nativeCaption: 'Captured automatically from the native GPUI Kit sandbox.',
   vscodeDescription: 'Square panels, raised tabs and a familiar editor.',
   vscodeInstall: 'Get the VS Code theme',
   vscodeAlt: 'VS Code with Arcubic fonts, square panels, raised tabs, folder markers and TypeScript editor',

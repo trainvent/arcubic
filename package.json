@@ -30,7 +30,10 @@
     "test:react:browser": "node tests/react-toggle-browser.mjs",
     "test:selects:browser": "node tests/select-browser.mjs",
     "test:obsidian:selects": "node tests/obsidian-select-browser.mjs",
-    "screenshot:vscode": "npm run build:vscode && node scripts/screenshot-vscode.mjs"
+    "screenshot:vscode": "npm run build:vscode && node scripts/screenshot-vscode.mjs",
+    "dev:gpui": "npm run build:gpui && node scripts/gpui-sandbox.mjs dev",
+    "test:gpui": "npm run build:gpui && node scripts/gpui-sandbox.mjs test",
+    "screenshot:gpui": "npm run build:gpui && node scripts/gpui-sandbox.mjs screenshots"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.0",

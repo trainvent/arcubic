@@ -24,3 +24,5 @@ Each theme also has an `arcubic` section with what GPUI Kit's format can't hold;
 These are artwork tokens, not serialized Rust callbacks. The reusable `rust/` crate builds loading, progress (compact/bar), refresh and buttons on unmodified GPUI Kit Base and reads these exported values. Applications choose the theme variant in their own UI layer; no ThemeRegistry renderer hooks are required. See [the Rust component guide](rust/README.md).
 
 The GPUI release download includes both this export and the Rust source. Native preview screenshots: [Arcubic light](screenshots/theme-indicator-light.png), [Arcubic dark](screenshots/theme-indicator-dark.png), [standard light](screenshots/theme-indicator-standard-light.png), [standard dark](screenshots/theme-indicator-standard-dark.png).
+
+The repository also includes a native component workbench: `npm run dev:gpui`, `npm run test:gpui` and `npm run screenshot:gpui`. Its [light](screenshots/sandbox-light.png) and [dark](screenshots/sandbox-dark.png) captures are used by the website. See the [sandbox guide](https://github.com/trainvent/arcubic/blob/main/docs/dev/gpui-sandbox.md).

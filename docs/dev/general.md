@@ -54,7 +54,9 @@ npm run build:themes
 npm run build:react
 ```
 
-The preview opens on Interface, with an interactive Obsidian workspace study and captured native GPUI Kit previews, and VS Code for the Web screenshots in both appearances. Components, Palette and Terminal remain directly accessible from the navigation. All views support light and dark modes. `build:themes` regenerates the plain CSS tokens, Obsidian theme, terminal palette, GPUI and VS Code themes; `pack:vscode` builds the VS Code extension; `build:react` builds the npm package. `pack:react` creates its installable archive, and `package:release` assembles the GitHub downloads.
+The preview opens on Interface, with an interactive Obsidian workspace study and automatically captured native GPUI Kit sandbox previews, and VS Code for the Web screenshots in both appearances. Components, Palette and Terminal remain directly accessible from the navigation. All views support light and dark modes. `build:themes` regenerates the plain CSS tokens, Obsidian theme, terminal palette, GPUI and VS Code themes; `pack:vscode` builds the VS Code extension; `build:react` builds the npm package. `pack:react` creates its installable archive, and `package:release` assembles the GitHub downloads.
+
+Run the native GPUI workbench with `npm run dev:gpui`, test it with `npm run test:gpui`, and regenerate its website images with `npm run screenshot:gpui`; see the [GPUI sandbox guide](gpui-sandbox.md).
 
 Refresh the VS Code preview images with `npm run screenshot:vscode`; see the [screenshot capture guide](vscode-screenshots.md) for requirements and isolation details.
 

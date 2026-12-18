@@ -27,3 +27,9 @@ This crate, its integration checks and documentation were created with AI assist
 Run the native preview with `cargo run --manifest-path ports/gpui/rust/Cargo.toml --example preview`. The dropdown and sun/moon control switch themes and appearance in the same window. Add `-- --screenshots /tmp/arcubic-gpui-preview` to export light/dark captures of both component styles.
 
 Run the behavior checks with `cargo test --manifest-path ports/gpui/rust/Cargo.toml --tests`, and the preview interaction check with `cargo test --manifest-path ports/gpui/rust/Cargo.toml --example preview`.
+
+## Component sandbox
+
+From the repository root, `npm run dev:gpui` opens the native component workbench. Use `npm run test:gpui` for its UI integration tests and `npm run screenshot:gpui` to test and regenerate both website captures. All three commands share one Cargo build directory and load the repository's interface and code fonts without installing them. See the [sandbox guide](https://github.com/trainvent/arcubic/blob/main/docs/dev/gpui-sandbox.md) for platform requirements, isolation and capture details.
+
+For direct Cargo use, the workbench is `--example sandbox`; its `--screenshots OUTPUT_DIRECTORY` option renders light and dark captures. The indicator-only `preview` example remains available separately.
