@@ -6,6 +6,8 @@
 
 Teal, amber and burnt orange on neutral grayscale surfaces. A design system with square panels, raised controls, inset fields and a sliding triangle switch, available for Obsidian, React, VS Code, GPUI Kit and terminals.
 
+Explore the [interactive theme preview](https://arcubic.trainvent.com). GitHub Pages builds and publishes the preview automatically from `main` through the [deployment workflow](.github/workflows/pages.yml).
+
 ## Obsidian
 
 A light and dark theme with neutral surfaces, teal accents and tactile controls.
@@ -75,4 +77,4 @@ Report problems through [GitHub issues](https://github.com/trainvent/arcubic/iss
 
 Arcubic is an alpha release. Its code is [MIT licensed](LICENSE); bundled fonts retain their OFL licenses. The name, logo and triangle loader are Trainvent [trademarks](TRADEMARKS.md).
 
-The shared fuse-animation tokens, GPUI loading/progress/refresh exports, reduced-motion refresh behavior, and the reusable GPUI Base component crate with its preview, integration checks, documentation and release packaging were created or revised with AI assistance from OpenAI.
+The shared fuse-animation tokens, GPUI loading/progress/refresh exports, reduced-motion refresh behavior, the reusable GPUI Base component crate with its preview, integration checks, documentation and release packaging, and the GitHub Pages deployment workflow were created or revised with AI assistance from OpenAI.
