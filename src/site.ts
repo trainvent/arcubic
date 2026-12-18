@@ -21,4 +21,5 @@ export const projectLinks = {
   releases: 'https://github.com/trainvent/arcubic/releases/latest',
   obsidian: 'obsidian://show-theme?name=Arcubic',
   gpui: 'https://github.com/trainvent/arcubic/tree/main/ports/gpui/rust',
+  vscode: 'https://marketplace.visualstudio.com/items?itemName=trainvent.arcubic',
 };

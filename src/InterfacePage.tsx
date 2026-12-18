@@ -6,12 +6,14 @@ import type {Mode} from './palette';
 import {projectLinks} from './site';
 import gpuiDark from '../ports/gpui/screenshots/theme-indicator-dark.png';
 import gpuiLight from '../ports/gpui/screenshots/theme-indicator-light.png';
+import vscodeDark from '../ports/vscode/screenshots/arcubic-dark.png';
+import vscodeLight from '../ports/vscode/screenshots/arcubic-light.png';
 
 const copy = {
   title: 'One theme. A familiar feel.',
   intro: 'Quiet surfaces, tactile controls. Explore Arcubic across apps.',
   platforms: 'Choose an app',
-  obsidian: 'Obsidian', gpui: 'GPUI Kit',
+  obsidian: 'Obsidian', gpui: 'GPUI Kit', vscode: 'VS Code',
   obsidianDescription: 'An interactive workspace study for notes, reading and everyday controls.',
   gpuiDescription: 'A native preview of the GPUI Kit loading and progress components.',
   install: 'Use in Obsidian', guide: 'Get GPUI Kit components', source: 'Source on GitHub',
@@ -26,6 +28,10 @@ const copy = {
   defaultFile: 'Getting started', defaultPath: 'Arcubic/Guide/Getting started', tag: 'design',
   nativeAlt: 'Arcubic GPUI Kit native preview showing triangle loaders, progress controls and refresh indicators',
   nativeCaption: 'Captured in the native GPUI Kit app.',
+  vscodeDescription: 'Arcubic colors for your editor and workspace.',
+  vscodeInstall: 'Get the VS Code theme',
+  vscodeAlt: 'VS Code with the Arcubic color theme, file explorer and TypeScript editor',
+  vscodeCaption: 'Captured in VS Code for the Web with the Arcubic color theme.',
 };
 const workspaceDefaults = {lineWidth: 64, minLineWidth: 40, maxLineWidth: 80, sidebarMinWidth: 481};
 const initialText = `${copy.noteLead}\n\n${copy.noteBody}`;
@@ -67,15 +73,22 @@ function NoteWorkspace() {
   </section>;
 }
 
+const platforms = {
+  obsidian: {label: copy.obsidian, description: copy.obsidianDescription, href: projectLinks.obsidian, action: copy.install},
+  gpui: {label: copy.gpui, description: copy.gpuiDescription, href: projectLinks.gpui, action: copy.guide, images: {dark: gpuiDark, light: gpuiLight}, alt: copy.nativeAlt, caption: copy.nativeCaption},
+  vscode: {label: copy.vscode, description: copy.vscodeDescription, href: projectLinks.vscode, action: copy.vscodeInstall, images: {dark: vscodeDark, light: vscodeLight}, alt: copy.vscodeAlt, caption: copy.vscodeCaption},
+};
+type Platform = keyof typeof platforms;
+
 export function InterfacePage({mode}: {mode: Mode}) {
-  const [platform, setPlatform] = useState<'obsidian' | 'gpui'>('obsidian');
-  const isObsidian = platform === 'obsidian';
+  const [platform, setPlatform] = useState<Platform>('obsidian');
+  const selected = platforms[platform];
   return <main className="interface-page">
     <div className="interface-intro"><h1>{copy.title}</h1><p>{copy.intro}</p></div>
-    <div className="interface-selector"><div className="interface-apps" role="group" aria-label={copy.platforms}><button aria-pressed={isObsidian} onClick={() => setPlatform('obsidian')}>{copy.obsidian}</button><button aria-pressed={!isObsidian} onClick={() => setPlatform('gpui')}>{copy.gpui}</button></div></div>
-    <p className="interface-description">{isObsidian ? copy.obsidianDescription : copy.gpuiDescription}</p>
-    <div hidden={!isObsidian}><NoteWorkspace/></div>
-    {!isObsidian && <figure className="interface-native"><img src={mode === 'dark' ? gpuiDark : gpuiLight} alt={copy.nativeAlt}/><figcaption>{copy.nativeCaption}</figcaption></figure>}
-    <div className="interface-bottom"><Button asChild variant="soft"><a href={isObsidian ? projectLinks.obsidian : projectLinks.gpui}>{isObsidian ? copy.install : copy.guide}<ArrowUpRight size={14}/></a></Button><a href={projectLinks.source}>{copy.source}<ArrowUpRight size={14}/></a></div>
+    <div className="interface-selector"><div className="interface-apps" role="group" aria-label={copy.platforms}>{(Object.keys(platforms) as Platform[]).map(id => <button key={id} aria-pressed={platform === id} onClick={() => setPlatform(id)}>{platforms[id].label}</button>)}</div></div>
+    <p className="interface-description">{selected.description}</p>
+    <div hidden={platform !== 'obsidian'}><NoteWorkspace/></div>
+    {'images' in selected && <figure className="interface-native"><img src={selected.images[mode]} alt={selected.alt}/><figcaption>{selected.caption}</figcaption></figure>}
+    <div className="interface-bottom"><Button asChild variant="soft"><a href={selected.href}>{selected.action}<ArrowUpRight size={14}/></a></Button><a href={projectLinks.source}>{copy.source}<ArrowUpRight size={14}/></a></div>
   </main>;
 }
