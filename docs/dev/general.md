@@ -38,6 +38,7 @@ The guiding principle is restraint: geometry gives Arcubic its character, while 
 | Web preview | `src/main.tsx` | Colors, terminal, interface and component examples |
 | Obsidian | `ports/obsidian/` | Standalone native theme, built from the shared core |
 | Terminal | `ports/terminal/` | ANSI palette and terminal exports |
+| GPUI Kit | `ports/gpui/rust/` | Native theme, reusable components and component sandbox |
 | VS Code | `ports/vscode/` | Colour themes and optional UI stylesheet, built from the shared core |
 
 App-specific selectors stay in their adapters. Obsidian does not introduce a dependency into the web components.
@@ -54,11 +55,18 @@ npm run build:themes
 npm run build:react
 ```
 
-The preview opens on Interface, with an interactive Obsidian workspace study and automatically captured native GPUI Kit sandbox previews, and VS Code for the Web screenshots in both appearances. Components, Palette and Terminal remain directly accessible from the navigation. All views support light and dark modes. `build:themes` regenerates the plain CSS tokens, Obsidian theme, terminal palette, GPUI and VS Code themes; `pack:vscode` builds the VS Code extension; `build:react` builds the npm package. `pack:react` creates its installable archive, and `package:release` assembles the GitHub downloads.
+The website opens on Interface: an interactive Obsidian workspace study, native GPUI Kit sandbox captures and VS Code for the Web screenshots with the optional Arcubic interface styles. The GPUI and VS Code tabs show static light/dark captures; their applications run separately. Components, Palette and Terminal remain directly accessible from the navigation. All views support light and dark modes. `build:themes` regenerates the plain CSS tokens, Obsidian theme, terminal palette, GPUI and VS Code themes; `pack:vscode` builds the VS Code extension; `build:react` builds the npm package. `pack:react` creates its installable archive, and `package:release` assembles the GitHub downloads.
 
-Run the native GPUI workbench with `npm run dev:gpui`, test it with `npm run test:gpui`, and regenerate its website images with `npm run screenshot:gpui`; see the [GPUI sandbox guide](gpui-sandbox.md).
+### Native previews and screenshot capture
 
-Refresh the VS Code preview images with `npm run screenshot:vscode`; see the [screenshot capture guide](vscode-screenshots.md) for requirements and isolation details.
+| Command | Result |
+| --- | --- |
+| `npm run dev:gpui` | Open the native GPUI component workbench |
+| `npm run test:gpui` | Run GPUI library and UI integration tests |
+| `npm run screenshot:gpui` | Run the GPUI tests and regenerate both native sandbox captures |
+| `npm run screenshot:vscode` | Regenerate both VS Code captures with Arcubic colors, interface CSS and fonts |
+
+The [GPUI sandbox guide](gpui-sandbox.md) covers the shared build cache, fonts, platform requirements and controls. The [VS Code capture guide](vscode-screenshots.md) covers its isolated editor profile and separate headless Chrome process. Both capture commands prepare images locally; they do not publish the website. Commit the reviewed images and push `main` to let the [Pages workflow](../../.github/workflows/pages.yml) build and publish them.
 
 The root `manifest.json`, `theme.css` and `versions.json` are generated Obsidian distribution files. Native source stays in `ports/obsidian/`; web components stay independent.
 

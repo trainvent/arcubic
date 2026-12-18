@@ -59,6 +59,8 @@ Install **Arcubic** from the VS Code Marketplace or Open VSX. It has Arcubic Lig
 
 Arcubic Light/Dark themes and reusable Rust components on GPUI Kit Base: spinner, compact/bar progress, refresh and buttons with automatic loading indicators. Download the GPUI archive from the [latest release](https://github.com/trainvent/arcubic/releases/latest), or follow the [GPUI component guide](ports/gpui/rust/README.md).
 
+The repository includes a native component workbench for trying controls and comparing Arcubic with the standard GPUI Kit theme. See the [sandbox guide](docs/dev/gpui-sandbox.md) for start, test and screenshot commands.
+
 ## Terminal
 
 Download the terminal palette from the [latest release](https://github.com/trainvent/arcubic/releases/latest). See the [terminal guide](ports/terminal/README.md).
@@ -77,4 +79,4 @@ Report problems through [GitHub issues](https://github.com/trainvent/arcubic/iss
 
 Arcubic is an alpha release. Its code is [MIT licensed](LICENSE); bundled fonts retain their OFL licenses. The name, logo and triangle loader are Trainvent [trademarks](TRADEMARKS.md).
 
-The shared fuse-animation tokens, GPUI loading/progress/refresh exports, reduced-motion refresh behavior, the reusable GPUI Base component crate with its preview, integration checks, documentation and release packaging, the GitHub Pages deployment workflow, and the Interface preview, VS Code screenshots and their automated capture workflow, the native GPUI sandbox with its tests and capture workflow, and site navigation were created or revised with AI assistance from OpenAI.
+The fuse-animation tokens, GPUI loading/progress/refresh exports and reusable Base component crate (including reduced-motion behavior, tests, documentation and release packaging), Interface preview and navigation, native GPUI sandbox, VS Code screenshot workflow and GitHub Pages deployment were created or revised with AI assistance from OpenAI.

@@ -27,11 +27,11 @@ The toolbar switches between Arcubic and the standard GPUI Kit theme and between
 
 Save updates only the preview's retained state; it does not write a project or contact a service. Loading simulation disables save and changes the progress treatment. A blank name also prevents save. Reset restores the example values.
 
-The tests exercise typing, save/reset results, empty and busy submissions, pointer and keyboard activation, disabled controls, measured progress, theme comparison, dialog dismissal and containment at the minimum window size. The existing component tests cover button keyboard semantics and reduced-motion progress accessibility.
+The tests exercise typing, save/reset results, empty and busy submissions, pointer and keyboard activation, disabled controls, measured progress, theme comparison, dialog dismissal, containment at the 760 × 560 logical-pixel minimum window size, and keyboard access with a larger base font. The toolbar stays fixed while the content scrolls to reveal the focused control. The existing component tests cover button keyboard semantics and reduced-motion progress accessibility.
 
 ## Reproducible captures and storage
 
-All three commands share `node_modules/.cache/arcubic-gpui-target`. Set `ARCUBIC_GPUI_TARGET_DIR` or `CARGO_TARGET_DIR` to use another shared build directory; the sandbox-specific variable takes precedence. Cargo's global dependency cache is reused. Builds default to two jobs; `CARGO_BUILD_JOBS` overrides this. The first compilation takes several minutes; later runs reuse the same artifacts.
+All three commands share `node_modules/.cache/arcubic-gpui-target`. Set `ARCUBIC_GPUI_TARGET_DIR` or `CARGO_TARGET_DIR` to use another shared build directory; the sandbox-specific variable takes precedence. Cargo's global dependency cache is reused. Builds default to two jobs; `CARGO_BUILD_JOBS` overrides this. The first compilation takes several minutes; later runs reuse the same artifacts. In the initial Linux validation, the shared target directory occupied approximately 5.2 GB after compilation, tests and Clippy; this is a measured example, not a storage limit.
 
 The runner supplies the repository's Chakra Petch and Geist Mono font files from the installed Fontsource packages. It does not install fonts or change desktop preferences. Direct Cargo invocation can use the same fonts through the path-list environment variable `ARCUBIC_GPUI_FONTS`, or fall back to fonts already installed on the system.
 

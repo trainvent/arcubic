@@ -19,3 +19,7 @@ After each run:
 - **Stylesheet changes** need a window reload, which updates the file and offers *Apply*, then a full quit and restart of VS Code.
 
 To see which rule draws something, open *Help → Toggle Developer Tools* in VS Code and inspect the element.
+
+## Website screenshots
+
+Use `npm run screenshot:vscode` for reproducible website images. It rebuilds the released theme and captures both appearances in an isolated VS Code for the Web instance and a separate headless Chrome process. The capture includes the generated Arcubic interface CSS and bundled fonts, and verifies the colors, square surfaces, tab bevels and folder markers before replacing the images. See the [capture guide](vscode-screenshots.md) for requirements and output paths.
