@@ -17,10 +17,12 @@ use std::{borrow::Cow, path::PathBuf, rc::Rc, sync::Arc};
 
 const TITLE: &str = "Arcubic · Komponenten-Werkbank";
 const THEME_DATA: &str = include_str!("../assets/arcubic.json");
+const WINDOW_ORIGIN: (f32, f32) = (180., 120.);
 const WINDOW_SIZE: (f32, f32) = (1000., 560.);
 const MIN_WINDOW_SIZE: (f32, f32) = (760., 560.);
 const FONT_UI: &str = "Chakra Petch";
 const FONT_CODE: &str = "Geist Mono";
+const FONT_STANDARD: &str = "DejaVu Sans";
 const THEME_LABEL: &str = "Theme auswählen";
 const ARCUBIC_LABEL: &str = "Arcubic";
 const STANDARD_LABEL: &str = "Standard";
@@ -32,6 +34,7 @@ const INITIAL_NAME: &str = "Mein Arbeitsbereich";
 const SAVE_LABEL: &str = "Speichern";
 const RESET_LABEL: &str = "Zurücksetzen";
 const DISABLED_LABEL: &str = "Nicht verfügbar";
+const SAVED_PREFIX: &str = "Gespeichert: ";
 const NO_SAVE: &str = "Noch nicht gespeichert";
 const ACTIONS_TITLE: &str = "Aktionen";
 const INPUTS_TITLE: &str = "Eingabe und Auswahl";
@@ -295,7 +298,7 @@ impl Sandbox {
         let status: SharedString = self
             .saved
             .as_ref()
-            .map(|name| format!("Gespeichert: {name}").into())
+            .map(|name| format!("{SAVED_PREFIX}{name}").into())
             .unwrap_or_else(|| NO_SAVE.into());
         section(ACTIONS_TITLE, cx)
             .child(
@@ -454,7 +457,7 @@ impl Render for Sandbox {
             .flex_col()
             .bg(cx.theme().background)
             .text_color(cx.theme().foreground)
-            .font_family(if self.arcubic { FONT_UI } else { "DejaVu Sans" })
+            .font_family(if self.arcubic { FONT_UI } else { FONT_STANDARD })
             .text_sm()
             .child(div().p_6().pb_0().child(self.toolbar(cx)))
             .child(
@@ -535,7 +538,7 @@ fn main() {
             gpui_kit::open_window(
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(Bounds::new(
-                        point(px(180.), px(120.)),
+                        point(px(WINDOW_ORIGIN.0), px(WINDOW_ORIGIN.1)),
                         size(px(WINDOW_SIZE.0), px(WINDOW_SIZE.1)),
                     ))),
                     window_min_size: Some(size(px(MIN_WINDOW_SIZE.0), px(MIN_WINDOW_SIZE.1))),
