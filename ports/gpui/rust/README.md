@@ -6,10 +6,10 @@ Use the component crate from this release in your app:
 
 ```toml
 [dependencies]
-arcubic-gpui = { git = "https://github.com/trainvent/arcubic", tag = "0.9.0" }
+arcubic-gpui = { git = "https://github.com/trainvent/arcubic", tag = "0.9.1" }
 ```
 
-Alternatively, extract the GPUI release archive and use its `Arcubic/rust` directory as a path dependency. Arcubic 0.9.0 includes version 0.1.0 of the component crate.
+Alternatively, extract the GPUI release archive and use its `Arcubic/rust` directory as a path dependency. Arcubic 0.9.1 includes version 0.1.0 of the component crate.
 
 ```rust,ignore
 let theme = arcubic_gpui::Theme::bundled().remove(0);
