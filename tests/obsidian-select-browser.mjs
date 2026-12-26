@@ -21,6 +21,17 @@ try{
    assert.equal(indicator.appearance,'base-select');
    assert.equal(indicator.image,'none','Enhanced selects must not also paint the Obsidian background arrow');
   }
+  const themes=page.getByRole('combobox',{name:'Theme',exact:true});
+  await page.evaluate(()=>document.fonts.ready);
+  // Obsidian supplies whole-pixel widths even when a label needs a fraction more.
+  for(const [name,fittedWidth] of [['Arcubic Dev',116],['Azulejo Brutalism',149]]){
+   await themes.selectOption({label:name});
+   const fits=await themes.evaluate((field,pixels)=>{
+    field.style.setProperty('--dropdown-fitted-width',pixels+'px');
+    return field.scrollHeight<=field.clientHeight && field.scrollWidth<=field.clientWidth+1;
+   },fittedWidth);
+   assert.ok(fits,`${name} must fit on one line at ${fittedWidth}px`);
+  }
   await select.evaluate(e=>e.addEventListener('change',()=>e.dataset.changed=e.value));
   await select.click();
   const appearance=await select.evaluate(e=>({open:e.matches(':open'),appearance:getComputedStyle(e).appearance,rows:[...e.options].map(o=>{

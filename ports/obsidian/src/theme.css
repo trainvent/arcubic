@@ -105,9 +105,14 @@ select option { background:var(--gray-2); color:var(--text-normal); }
   /* Outrank Obsidian's .theme-dark .dropdown background arrow. */
   body:is(.theme-light,.theme-dark) :is(select.dropdown,select):where(:not([multiple]):not([size]),[size="1"]:not([multiple])) {
     display:inline-flex; align-items:center; justify-content:space-between;
-    background-image:none; padding-inline:var(--arc-select-padding); gap:var(--arc-select-padding);
+    background-image:none; padding-inline:var(--arc-select-padding) 0; gap:0;
+    white-space:nowrap; overflow:hidden;
   }
-  select::picker-icon { color:var(--text-muted); }
+  /* Keep the arrow visible even when the selected label exceeds the field width. */
+  select::picker-icon {
+    position:sticky; inset-inline-end:0; padding-inline:var(--arc-select-padding);
+    background-color:inherit; color:var(--text-muted);
+  }
   body:is(.theme-light,.theme-dark) select:open { border-color:var(--arc-obs-primary-8); }
   select:open::picker-icon { rotate:180deg; }
   select::picker(select) {
