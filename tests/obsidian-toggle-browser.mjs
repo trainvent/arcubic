@@ -65,6 +65,7 @@ try {
   assert.equal(await properties.getAttribute('aria-pressed'),null);
   assert.equal((await appearance(properties)).fill,initialOn.fill);
   assert.equal(await page.locator('#analytics-properties').isVisible(),true);
+  await checkModalSwitch(page);
   contexts++;await page.close();
  }
  const fallback=await browser.newPage();
@@ -78,4 +79,37 @@ try {
  assert.equal(await button.evaluate(e=>getComputedStyle(e).backgroundColor),fill);
  await fallback.close();
 } finally { await browser.close(); }
-console.log(`Toggle button: ${contexts} light/dark, cascade, motion and primary-override contexts passed.`);
+console.log(`Toggle button and modal switch: ${contexts} light/dark, cascade, motion and primary-override contexts passed.`);
+
+async function checkModalSwitch(page) {
+ const states=await page.evaluate(()=>{
+  document.body.innerHTML=`<div class="modal-container"><div class="modal"><div class="modal-content">
+   <div class="setting-item">
+    <div class="setting-item-info">Include weekly plan</div>
+    <div class="setting-item-control"><div class="checkbox-container" role="switch"><input type="checkbox"></div></div>
+   </div>
+  </div></div></div>`;
+  const modal=document.querySelector('.modal');
+  const track=modal.querySelector('.checkbox-container');
+  const results=[];
+  for(const small of [false,true])for(const enabled of [false,true]){
+   track.classList.toggle('mod-small',small);
+   track.classList.toggle('is-enabled',enabled);
+   for(const animation of track.getAnimations({subtree:true}))animation.finish();
+   const thumb=getComputedStyle(track,'::after');
+   results.push({small,enabled,overflow:modal.scrollWidth-modal.clientWidth,
+    size:[modal.offsetWidth,modal.offsetHeight,track.offsetWidth,track.offsetHeight],
+    x:parseFloat(thumb.left)+parseFloat(thumb.width)/2+(parseFloat(thumb.translate)||0),
+    y:parseFloat(thumb.top)+parseFloat(thumb.height)/2});
+  }
+  return results;
+ });
+ for(const state of states){
+  const {size,enabled,x,y}=state;
+  const context=JSON.stringify(state);
+  assert.equal(state.overflow,0,context);
+  assert.deepEqual(size,states[0].size,context);
+  assert.ok(x>0 && x<size[2] && (x>size[2]/2)===enabled,context);
+  assert.ok(y>0 && y<size[3] && (y>size[3]/2)===enabled,context);
+ }
+}
