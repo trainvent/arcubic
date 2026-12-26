@@ -155,7 +155,10 @@ node tests/obsidian-toggle-browser.mjs --native-css /path/to/Obsidian/app.css --
 
 This checks fill persistence, native mouse/Enter/Space activation, focus, depth,
 disabled states, text contrast, primary overrides and reduced motion, with plugin
-CSS before and after the theme. Browser use requires the user's explicit choice.
+CSS before and after the theme. The standalone Properties example also runs
+without Arcubic. Closing and reopening it must restore the original fill and
+border and keep the button's expanded state in sync with the visible content.
+Browser use requires the user's explicit choice.
 
 ## Native dropdowns
 

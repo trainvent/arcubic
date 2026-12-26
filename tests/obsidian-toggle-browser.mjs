@@ -55,31 +55,42 @@ try {
    assert.equal(await disabled.getAttribute('data-state'),state);
    assert.equal((await appearance(disabled)).fill,state==='on'?initialOn.fill:initialOff.fill);
   }
-  const properties=page.getByRole('button',{name:'Properties',exact:true});
-  assert.equal((await appearance(properties)).fill,initialOn.fill);
-  await properties.click();assert.equal(await properties.getAttribute('aria-expanded'),'false');
-  assert.equal(await page.locator('#analytics-properties').isVisible(),false);
-  await properties.focus();await page.keyboard.press('Enter');await page.mouse.move(0,0);await properties.blur();
-  assert.equal(await properties.getAttribute('data-state'),'on');
-  assert.equal(await properties.getAttribute('aria-expanded'),'true');
-  assert.equal(await properties.getAttribute('aria-pressed'),null);
-  assert.equal((await appearance(properties)).fill,initialOn.fill);
-  assert.equal(await page.locator('#analytics-properties').isVisible(),true);
+  await checkDisclosure(page,initialOn.fill);
   await checkModalSwitch(page);
   contexts++;await page.close();
  }
  const fallback=await browser.newPage();
  await fallback.setContent(`<style>${native}</style><style>${plugin}</style><body class="theme-light">${fixture}</body>`);
- const button=fallback.getByRole('button',{name:'Properties',exact:true});
- const fill=await button.evaluate(e=>getComputedStyle(e).backgroundColor);
- await button.click();await button.click();
- await fallback.mouse.move(0,0);await button.blur();
- assert.equal(await button.getAttribute('aria-expanded'),'true');
- if(plugin)assert.equal(await button.evaluate(e=>getComputedStyle(e).borderTopStyle),'inset');
- assert.equal(await button.evaluate(e=>getComputedStyle(e).backgroundColor),fill);
+ await checkDisclosure(fallback);
  await fallback.close();
 } finally { await browser.close(); }
 console.log(`Toggle button and modal switch: ${contexts} light/dark, cascade, motion and primary-override contexts passed.`);
+
+async function checkDisclosure(page,expectedFill) {
+ const button=page.getByRole('button',{name:'Properties',exact:true});
+ const region=page.getByText('Training properties',{exact:true});
+ const appearance=()=>button.evaluate(e=>{
+  const {backgroundColor,borderStyle}=getComputedStyle(e);
+  return {backgroundColor,borderStyle};
+ });
+ const checkState=async expanded=>{
+  assert.equal(await button.getAttribute('aria-expanded'),String(expanded));
+  assert.equal(await button.getAttribute('data-state'),expanded?'on':'off');
+  assert.equal(await button.getAttribute('aria-pressed'),null);
+  assert.equal(await region.isVisible(),expanded);
+ };
+ assert.equal(await button.getAttribute('aria-controls'),await region.getAttribute('id'));
+ await checkState(true);
+ const initial=await appearance();
+ if(expectedFill)assert.equal(initial.backgroundColor,expectedFill);
+ await button.click();
+ await checkState(false);
+ await page.mouse.move(0,0);
+ await button.press('Enter');
+ await button.blur();
+ await checkState(true);
+ assert.deepEqual(await appearance(),initial);
+}
 
 async function checkModalSwitch(page) {
  const states=await page.evaluate(()=>{
